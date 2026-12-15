@@ -11,7 +11,7 @@ Live preview: https://yotycodes.github.io/dro-apps-mockup/
 | 1 | Page cached 31 days at Cloudflare (`max-age=2678400`) with the WordPress `dro_nonce` baked into the HTML. Nonces expire in 12–24 h, so the form likely starts failing a day after each cache fill. | Can't fix in a static mockup. See **Server fix** below. |
 | 2 | `noindex,nofollow` | Kept on the mockup (so it doesn't compete with the real site). Remove on live when you want search traffic. |
 | 3 | No product visuals | Matching 3D renders of all 5 modules (hero panel + "Five modules" strip), a module lineup render, and a labeled **concept** of the machine-builder UI. |
-| 4 | No meta description / Open Graph | Added description, OG + Twitter card, 1200×630 `img/og.jpg`. |
+| 4 | No meta description / Open Graph | Added description, OG + Twitter card, 1200×630 `img/render-og.jpg`. |
 | 5 | No trust signals | "Who's behind it" section with `[placeholders]` for bio + stats. **Fill with real facts only.** |
 | 6 | Tentative / internal copy ("proposed places", "Phase 0", "WordPress account") | "20 founding spots", "personal login", 4-step "what happens next". |
 | 7 | Footer: unexplained INTRO/PLUS/PRO, no contact link | 3-column footer: app line, contact, login. |
@@ -53,7 +53,7 @@ Make sure `admin-ajax.php` isn't cached. Test: submit a real application today a
 All images are original, made for this mockup (no third-party licenses):
 
 - `img/power|sensor|controller|actuator|mechanism.jpg`: procedural Three.js renders (source: `src/parts.html`, render with `?part=<name>`).
-- `img/lineup.jpg`, `img/og.jpg`: all five modules (`?part=chain`).
-- `img/app-concept.jpg`: HTML concept of the machine builder (`src/app.html`). **Illustrative, not a screenshot.** Numbers in it are made-up examples.
+- `img/render-lineup.jpg`, `img/render-og.jpg`: all five modules (`?part=chain`).
+- `img/render-app-concept.jpg`: HTML concept of the machine builder (`src/app.html`). **Illustrative, not a screenshot.** Numbers in it are made-up examples.
 
 Re-render: serve `src/` over HTTP, open `parts.html?part=power` etc. at 1200×900 (chain: 2400×1260) and screenshot.
