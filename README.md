@@ -50,10 +50,12 @@ Make sure `admin-ajax.php` isn't cached. Test: submit a real application today a
 
 ## Images
 
-All images are original, made for this mockup (no third-party licenses):
+Images:
 
 - `img/power|sensor|controller|actuator|mechanism.jpg`: procedural Three.js renders (source: `src/parts.html`, render with `?part=<name>`).
 - `img/render-lineup.jpg`, `img/render-og.jpg`: all five modules (`?part=chain`).
 - `img/render-app-concept.jpg`: HTML concept of the machine builder (`src/app.html`). **Illustrative, not a screenshot.** Numbers in it are made-up examples.
+
+- `img/stock-workshop.jpg`: [People in a Workshop](https://www.pexels.com/photo/people-in-a-workshop-9242832/) by Mikhail Nilov, [Pexels license](https://www.pexels.com/license/) (free, attribution not required). Placeholder until there's a photo of Dr.O.
 
 Re-render: serve `src/` over HTTP, open `parts.html?part=power` etc. at 1200×900 (chain: 2400×1260) and screenshot.
