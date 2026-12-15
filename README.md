@@ -2,7 +2,7 @@
 
 Static redesign mockup of https://droconsult.com/dr-o-apps. **Not the live site.** The form is demo-only and sends nothing.
 
-Live preview: https://yotycodes.github.io/dro-apps-mockup/
+Live preview: https://yotycodes.github.io/dro-apps-mockup/ (pro edit) · previous version: https://yotycodes.github.io/dro-apps-mockup/v1.html
 
 ## What changed vs. live page
 

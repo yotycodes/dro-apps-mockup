@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- MOCKUP: keep noindex here so this copy never competes with droconsult.com.
-     On the LIVE page, remove noindex once you want search traffic. -->
+<!-- MOCKUP: noindex so this copy never competes with droconsult.com. -->
 <meta name="robots" content="noindex,nofollow">
 <title>Dr.O Apps™ | INTRO to Mechatronics</title>
 <meta name="description" content="INTRO to Mechatronics: build virtual machines from power, sensor, controller, actuator and mechanism modules, simulate them, and write engineering design reports. Free founding pilot, 20 spots, English or Spanish.">
@@ -15,255 +14,484 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1e30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1e30'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%2363d9c6' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#f3f6f8;color:#152b40;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e8a745;outline-offset:3px}
+:root{
+  --ink:#0b1e30; --ink-2:#10283d; --ink-3:#173650; --line-d:#24445c;
+  --paper:#f4f7f8; --paper-2:#eaf0f2; --white:#fff; --line:#d7e2e7;
+  --text:#11263a; --text-2:#41596c; --text-3:#6d8293;
+  --on-dark:#e9f1f5; --on-dark-2:#a9bfcd; --on-dark-3:#7d95a6;
+  --accent:#63d9c6; --accent-ink:#0a6e5f; --accent-soft:#e3f5f1;
+  --warn:#e0a245;
+  --r-sm:8px; --r-md:12px; --r-lg:18px;
+  --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:auto;padding:0 28px}
-.mockbar{background:#e8a745;color:#1d1405;font-size:13px;text-align:center;padding:7px 16px;font-weight:600}
-.nav{background:#0c2237;color:#fff;border-bottom:1px solid #395165}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:76px}
-.brand{font-weight:800;letter-spacing:-.04em;font-size:24px}.brand span{color:#69ddd0}
-.navlinks{display:flex;gap:20px;align-items:center;font-size:14px}.navlinks a{text-decoration:none}
-.navlinks .login{border:1px solid #58748a;border-radius:6px;padding:6px 12px}
-.hero{background:radial-gradient(ellipse at 85% 10%,#204a60,transparent 60%),#0c2237;color:#fff;padding:76px 0 58px}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.eyebrow{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:#63dccc}
-.eyebrow.dark{color:#087c68}
-.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.06;letter-spacing:-.045em;margin:16px 0 22px}
-.hero p{color:#c6d7e4;max-width:610px;font-size:18px}
-.btn{display:inline-block;background:#087c68;color:#fff;text-decoration:none;font-weight:750;padding:13px 21px;border:0;border-radius:7px;font-size:16px;cursor:pointer}
-.hero .btn{background:#66e0cc;color:#102c39}
-.textlink{display:inline-block;margin-left:18px;color:#c6d7e4;font-weight:650;text-decoration:none;border-bottom:1px solid #58748a}
-.small{font-size:13px;color:#aebfcd}
-.spots{display:inline-flex;gap:8px;align-items:center;background:#15354b;border:1px solid #2e5468;border-radius:99px;padding:5px 12px;font-size:13px;color:#c6d7e4;margin-top:18px}
-.spots i{width:8px;height:8px;border-radius:50%;background:#66e0cc;box-shadow:0 0 0 4px #66e0cc33}
-.panel{border:1px solid #476477;background:#15354b;border-radius:17px;padding:22px;box-shadow:0 20px 50px #061b2a60}
-.panel .label{font-size:11px;letter-spacing:.13em;color:#a9c2d0;font-weight:700}
-.chip{display:flex;gap:12px;align-items:center;background:#21465c;border:1px solid #456779;border-radius:10px;padding:8px;font-size:13px}
-.chip img{width:58px;height:44px;object-fit:cover;border-radius:6px;flex:none}
-.chip b{display:block;color:#7de3d1;font-size:10.5px;letter-spacing:.08em}
-.chip.power{margin:16px auto 0;width:78%;border-color:#6fd7c8}
-.flowline{text-align:center;color:#8ac9c4;font-size:19px;line-height:1.6}
-.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.panel .small{margin:14px 0 0}
-.metrics{background:#fff;border-bottom:1px solid #dce5e9}
-.metrics .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:24px 28px}
-.metric{padding:6px 15px;border-right:1px solid #dce5e9}.metric:last-child{border:0}
-.metric b{display:block;font-size:34px;line-height:1.15;color:#087c68;letter-spacing:-.04em}
-.metric span{display:block;font-size:13px;color:#536b7c;line-height:1.4}
-.metric em{font-style:normal;font-size:12px;color:#7d909e}
-.section{padding:64px 0}
-.section h2{font-size:clamp(26px,3.8vw,39px);line-height:1.14;letter-spacing:-.035em;margin:8px 0 12px}
-.lede{max-width:640px;color:#3d566a;font-size:17px}
-.parts{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:28px}
-.part{background:#fff;border:1px solid #dce5e9;border-radius:12px;overflow:hidden}
-.part img{aspect-ratio:4/3;object-fit:cover;width:100%;background:#0c2237}
-.part div{padding:12px 14px 14px}.part b{display:block;font-size:11px;letter-spacing:.1em;color:#087c68}
-.part p{margin:2px 0 0;font-size:14px;color:#3d566a;line-height:1.45}
-.concept{margin:28px 0 0}.concept img{width:100%;height:auto;border-radius:14px;border:1px solid #c7d6de;box-shadow:0 24px 60px #0c223733}.concept figcaption{font-size:13px;color:#536b7c;margin-top:10px}.concept b{color:#152b40}
-.preview{margin-top:28px;border:2px dashed #b9cad4;border-radius:14px;padding:26px;display:flex;gap:18px;align-items:center;background:#fafcfd;color:#536b7c;font-size:14px}
-.preview strong{color:#152b40}
-.preview .ph{flex:none;width:120px;aspect-ratio:16/10;border-radius:8px;background:repeating-linear-gradient(45deg,#e4ecf0 0 8px,#eef3f6 8px 16px)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0 18px}
-.card{background:#fff;border:1px solid #dce5e9;border-radius:12px;padding:22px}
-.card b{font-size:18px}.card p{margin:8px 0 0;color:#3d566a}
-.card .tag{display:inline-block;margin-top:12px;font-size:12px;color:#087c68;background:#e5f5f1;border-radius:99px;padding:2px 10px;font-weight:650}
-.note{font-size:14px;color:#536b7c}
-.about{background:#fff;border-top:1px solid #dce5e9;border-bottom:1px solid #dce5e9}
-.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
-.about-grid img{border-radius:14px;width:100%;height:auto}
-.figcap{font-size:11.5px;color:#7d909e;margin-top:6px}
-.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-.cred{border:1px solid #dce5e9;border-radius:10px;padding:12px 14px;font-size:13px;color:#536b7c}
-.cred b{display:block;font-size:20px;color:#152b40;letter-spacing:-.02em}
-.todo{background:#fff4dc;border:1px dashed #e8a745;border-radius:4px;padding:0 4px;color:#7a4c00;font-size:.92em}
-.application{background:#0c2237;color:#fff}
-.application .lede,.application p{color:#c6d7e4}
-.application .eyebrow{color:#63dccc}
-.application .form p{color:#536b7c}
-.apply-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
-.steps{list-style:none;padding:0;margin:22px 0 0;counter-reset:s}
-.steps li{counter-increment:s;position:relative;padding:0 0 16px 44px;color:#c6d7e4}
-.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;border:1px solid #66e0cc;color:#66e0cc;display:grid;place-items:center;font-weight:700;font-size:14px}
-.steps strong{color:#fff}
-.form{background:#fff;color:#152b40;border-radius:16px;padding:28px;box-shadow:0 24px 60px #00000040}
-.form h2{font-size:26px;margin:0 0 6px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:16px}
-.field{display:flex;flex-direction:column;gap:5px}.field.wide{grid-column:1/-1}
-label{font-size:14px;font-weight:650}
-input,select{font:inherit;padding:11px 12px;border:1px solid #b9cad4;border-radius:7px;background:#fff;color:#152b40;min-width:0}
-.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:500}
-.check input{margin-top:5px;width:18px;height:18px;flex:none}
-.privacy{font-size:12.5px;color:#536b7c;line-height:1.55;margin:16px 0}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--warn);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--accent);color:var(--ink);padding:10px 14px;border-radius:var(--r-sm);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.mono{font-family:var(--mono);font-feature-settings:"tnum";letter-spacing:0}
+.label{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--accent-ink)}
+.on-dark .label{color:var(--accent)}
+
+/* mock notice */
+.mockbar{background:var(--warn);color:#241703;font-size:12.5px;text-align:center;padding:6px 16px;font-weight:500}
+.mockbar a{font-weight:600}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ink) 86%,transparent);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid #ffffff12;color:var(--on-dark)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.brand-mark{width:22px;height:22px;border-radius:7px;background:var(--ink-3);display:grid;place-items:center;box-shadow:inset 0 0 0 1px #ffffff1a}
+.brand-mark::after{content:"";width:10px;height:10px;border-radius:50%;border:2.5px solid var(--accent)}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;gap:22px;font-size:14px;color:var(--on-dark-2)}
+.nav-links a{text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:14px}
+.nav-right .lang{color:var(--on-dark-2);text-decoration:none}
+.nav-right .lang:hover{color:#fff}
+.nav-right .login{color:var(--on-dark-2);text-decoration:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--sans);letter-spacing:-.01em;padding:14px 20px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;transition:transform .18s var(--ease),background-color .2s,box-shadow .2s}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn-primary{background:var(--accent);color:var(--ink);box-shadow:0 1px 0 #ffffff55 inset,0 10px 24px -10px #63d9c680}
+.btn-primary:hover{background:#7be3d2;box-shadow:0 1px 0 #ffffff55 inset,0 14px 30px -10px #63d9c6a0}
+.btn-primary .arr{transition:transform .2s var(--ease)}
+.btn-primary:hover .arr{transform:translateX(3px)}
+.btn-sm{padding:10px 14px;font-size:14px;border-radius:9px}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink-3)}
+.link{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;opacity:.85;transition:opacity .2s}
+.link:hover{opacity:1}
+
+/* hero */
+.hero{position:relative;background:var(--ink);color:var(--on-dark);overflow:hidden;padding:88px 0 0}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 55% at 78% 18%,#1f4a62 0%,transparent 70%),
+  radial-gradient(40% 40% at 8% 90%,#12344a 0%,transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000 0%,transparent 75%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+.pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--on-dark-2);border:1px solid var(--line-d);background:#ffffff06;border-radius:99px;padding:6px 12px 6px 8px}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #63d9c626}
+.pill b{color:var(--on-dark);font-weight:600}
+.hero h1{font-size:clamp(44px,7.2vw,92px);line-height:.98;letter-spacing:-.055em;font-weight:700;margin:22px 0 0;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{display:grid;grid-template-columns:minmax(0,560px) auto;gap:48px;align-items:end;margin-top:30px}
+.hero-sub p{margin:0;font-size:18.5px;line-height:1.55;color:var(--on-dark-2);max-width:56ch}
+.hero-sub p strong{color:var(--on-dark);font-weight:600}
+.hero-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.hero-cta .link{color:var(--on-dark)}
+.hero-meta{display:flex;gap:26px;margin-top:30px;font-family:var(--mono);font-size:12.5px;color:var(--on-dark-3)}
+.hero-meta span::before{content:"";display:inline-block;width:5px;height:5px;background:var(--accent);border-radius:1px;margin-right:9px;vertical-align:2px}
+
+.shot{position:relative;margin:64px auto 0;max-width:1100px}
+.frame{border-radius:var(--r-lg) var(--r-lg) 0 0;background:#0e2438;border:1px solid #2a4b63;border-bottom:0;padding:10px 10px 0;box-shadow:0 -30px 80px -40px #63d9c63d,0 40px 120px #020c16}
+.frame-bar{display:flex;align-items:center;gap:7px;padding:2px 6px 10px}
+.frame-bar i{width:10px;height:10px;border-radius:50%;background:#2a4b63}
+.frame-bar .url{margin-left:12px;font-family:var(--mono);font-size:11.5px;color:var(--on-dark-3);background:#0a1c2c;border-radius:6px;padding:3px 10px}
+.frame img{border-radius:10px 10px 0 0;width:100%;height:auto}
+.float{position:absolute;display:flex;align-items:center;gap:10px;background:#0f2a40e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #33607c;border-radius:12px;padding:10px 14px;font-size:13px;color:var(--on-dark);box-shadow:0 18px 40px -12px #000a}
+.float small{display:block;font-family:var(--mono);font-size:11px;color:var(--on-dark-3)}
+.float .ok{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);background:#63d9c61f;border-radius:5px;padding:2px 7px}
+.float.f1{left:-28px;top:34%}
+.float.f2{right:-26px;top:-22px}
+.concept-tag{position:absolute;right:16px;bottom:14px;font-family:var(--mono);font-size:11px;color:var(--on-dark-2);background:#0b1e30cc;border:1px solid #2a4b63;border-radius:6px;padding:3px 8px}
+
+/* stats */
+.stats{background:var(--white);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 24px 28px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:44px;font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--text)}
+.stat span{display:block;margin-top:10px;font-size:14px;font-weight:500;color:var(--text)}
+.stat small{display:block;font-size:13px;color:var(--text-3);margin-top:2px}
+
+/* section shells */
+.section{padding:120px 0 128px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:end;margin-bottom:56px}
+.head h2,.h2{font-size:clamp(32px,4.4vw,54px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin-top:14px}
+.head p{margin:0;color:var(--text-2);font-size:17px}
+
+/* module chain */
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative;counter-reset:m}
+.chain::before{content:"";position:absolute;left:4%;right:4%;top:calc(var(--tile) / 2);height:1px;background:repeating-linear-gradient(90deg,var(--accent-ink) 0 6px,transparent 6px 12px);opacity:.45}
+.chain{--tile:150px}
+.node{position:relative;padding:0 14px;text-align:left}
+.node .tile{position:relative;height:var(--tile);border-radius:var(--r-md);overflow:hidden;background:var(--ink);box-shadow:0 1px 0 #ffffff14 inset,0 18px 36px -22px #0b1e3099;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.node .tile img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform .6s var(--ease)}
+.node:hover .tile{transform:translateY(-4px);box-shadow:0 1px 0 #ffffff14 inset,0 26px 44px -22px #0b1e30b0}
+.node:hover .tile img{transform:scale(1.1)}
+.node .num{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:11px;color:var(--on-dark);background:#0b1e30b3;border-radius:5px;padding:2px 7px}
+.node h3{font-size:17px;font-weight:600;letter-spacing:-.02em;margin-top:16px}
+.node p{margin:4px 0 0;font-size:14.5px;color:var(--text-2);line-height:1.5}
+.node .io{display:block;margin-top:10px;font-family:var(--mono);font-size:11.5px;color:var(--text-3)}
+
+/* modes */
+.modes{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.modes-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:72px;align-items:start}
+.modes-intro{position:sticky;top:110px}
+.modes-intro p{color:var(--text-2);margin:18px 0 0;max-width:44ch}
+.modes-intro .fine{font-size:13px;color:var(--text-3);margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.mode-list{list-style:none;margin:0;padding:0}
+.mode{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:start;padding:30px 0;border-top:1px solid var(--line)}
+.mode:last-child{border-bottom:1px solid var(--line)}
+.mode .n{font-family:var(--mono);font-size:13px;color:var(--text-3);padding-top:6px}
+.mode h3{font-size:24px;letter-spacing:-.03em;font-weight:600}
+.mode p{margin:8px 0 0;color:var(--text-2);max-width:48ch}
+.meter{display:flex;gap:4px;padding-top:12px}
+.meter i{width:18px;height:6px;border-radius:2px;background:var(--paper-2)}
+.meter i.on{background:var(--accent-ink)}
+.mode .out{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:3px 9px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:80px;align-items:center}
+.photo{position:relative}
+.photo img{border-radius:var(--r-lg);width:100%;height:auto;aspect-ratio:4/3.3;object-fit:cover;filter:saturate(.92)}
+.photo figcaption{font-size:12px;color:var(--text-3);margin-top:10px}
+.badge{position:absolute;right:-28px;bottom:42px;background:var(--white);border-radius:var(--r-md);padding:16px 18px;box-shadow:0 24px 50px -20px #0b1e3066,0 0 0 1px var(--line);min-width:210px}
+.badge .label{display:block;margin-bottom:6px}
+.badge b{font-size:15px;font-weight:600}
+.badge small{display:block;color:var(--text-3);font-size:12.5px}
+.about-copy p.lede{font-size:18px;color:var(--text-2);margin:22px 0 0;max-width:48ch}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:1px solid var(--line)}
+.cred{padding:18px 16px 0 0}
+.cred b{display:block;font-size:28px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cred span{font-size:13px;color:var(--text-3)}
+.todo{background:#fff3da;box-shadow:inset 0 0 0 1px #e0a24599;border-radius:4px;padding:0 5px;color:#7a4c00;font-size:.92em}
+.cred .todo{font-family:var(--mono)}
+
+/* apply + footer: one dark closing block */
+.closing{background:var(--ink);color:var(--on-dark);position:relative;overflow:hidden}
+.closing::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 85% 0%,#1d465d 0%,transparent 70%);pointer-events:none}
+.closing .wrap{position:relative}
+.apply{padding:120px 0 96px}
+.apply-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:80px;align-items:start}
+.apply-grid .h2{color:#fff}
+.apply-grid > div > p:not(.fine-d){color:var(--on-dark-2);font-size:17.5px;max-width:46ch;margin:20px 0 0}
+.timeline{list-style:none;margin:40px 0 0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:var(--line-d)}
+.timeline li{position:relative;padding:0 0 24px 44px;color:var(--on-dark-2);font-size:15px}
+.timeline li::before{content:"";position:absolute;left:5px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:1.5px solid var(--accent)}
+.timeline li:first-child::before{background:var(--accent)}
+.timeline b{display:block;color:var(--on-dark);font-weight:600;font-size:15.5px}
+.timeline .t{font-family:var(--mono);font-size:11.5px;color:var(--on-dark-3);margin-left:6px;font-weight:400}
+.fine-d{font-size:13px;color:var(--on-dark-3);margin-top:6px}
+
+.form{background:var(--white);color:var(--text);border-radius:var(--r-lg);padding:34px;box-shadow:0 40px 90px -30px #000c,0 0 0 1px #ffffff14}
+.form-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.form h3{font-size:24px;letter-spacing:-.03em;font-weight:700}
+.form-head span{font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;margin-top:26px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.wide{grid-column:1/-1}
+.field label{font-size:13.5px;font-weight:500;color:var(--text)}
+.field input,.field select{font:inherit;font-size:15px;padding:12px 13px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--text);min-width:0;transition:border-color .2s,box-shadow .2s,background-color .2s;appearance:none;-webkit-appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2341596c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px}
+.field input:hover,.field select:hover{border-color:#b7c8d1}
+.field input:focus,.field select:focus{outline:none;background:var(--white);border-color:var(--accent-ink);box-shadow:0 0 0 4px #0a6e5f1f}
+.field .err{display:none;font-size:12.5px;color:#b3261e}
+.field.invalid input,.field.invalid select{border-color:#d4544b;background:#fff7f6}
+.field.invalid .err{display:block}
+.checks{margin-top:22px;display:grid;gap:12px}
+.check{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;font-size:14px;color:var(--text-2);cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;margin:2px 0 0;width:20px;height:20px;border:1.5px solid #b7c8d1;border-radius:6px;background:var(--white);display:grid;place-items:center;cursor:pointer;transition:background-color .15s,border-color .15s}
+.check input:checked{background:var(--accent-ink);border-color:var(--accent-ink)}
+.check input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check.invalid input{border-color:#d4544b}
+.privacy{font-size:12.5px;color:var(--text-3);line-height:1.6;margin:20px 0 24px}
+.privacy a{color:var(--text-2)}
+.submit{width:100%;justify-content:center;padding:16px 20px;font-size:15.5px}
+.submit[disabled]{opacity:.7;cursor:progress}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid #0b1e3040;border-top-color:var(--ink);animation:spin .7s linear infinite;display:none}
+.submit[disabled] .spinner{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
 .hp{position:absolute;left:-9999px}
-.demo-msg{display:none;margin-top:14px;background:#e5f5f1;border:1px solid #9ad8ca;color:#0b5a4c;border-radius:8px;padding:12px 14px;font-size:14px}
-footer{background:#081a2b;color:#aebfcd;font-size:14px;padding:34px 0}
-.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
-.foot strong{color:#fff;display:block;margin-bottom:6px}
-.foot ul{list-style:none;margin:0;padding:0}.foot li{margin:3px 0}
-.foot a{color:#c6d7e4}
-.credits{border-top:1px solid #1f3a50;margin-top:26px;padding-top:16px;font-size:11.5px;line-height:1.6;color:#7d93a5}
-.credits a{color:#9fb4c4}
-@media (max-width:900px){
- .hero-grid,.about-grid,.apply-grid{grid-template-columns:1fr;gap:34px}
- .parts{grid-template-columns:repeat(2,1fr)}.parts .part:last-child{grid-column:1/-1}
- .parts .part:last-child img{aspect-ratio:16/7}
- .cards,.creds{grid-template-columns:1fr}
- .foot{grid-template-columns:1fr}
+.success{display:none;text-align:left}
+.success .tick{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:18px}
+.success .tick::after{content:"";width:9px;height:17px;border:solid var(--accent-ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.success p{color:var(--text-2);margin:10px 0 0}
+.success .demo{margin-top:18px;font-size:12.5px;color:var(--text-3);font-family:var(--mono)}
+.form.done form{display:none}.form.done .success{display:block}
+
+footer{border-top:1px solid #ffffff12;padding:40px 0 48px;font-size:14px;color:var(--on-dark-3)}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+.foot h4{margin:0 0 10px;color:var(--on-dark);font-size:13px;font-weight:600}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot a{text-decoration:none;color:var(--on-dark-2);transition:color .2s}
+.foot a:hover{color:#fff}
+.foot .brand{color:var(--on-dark);margin-bottom:10px}
+.foot .todo{background:#3a2e14;box-shadow:inset 0 0 0 1px #e0a24566;color:#f1cf8f}
+.credits{margin-top:36px;padding-top:20px;border-top:1px solid #ffffff12;font-size:12px;color:var(--on-dark-3);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.credits a{color:var(--on-dark-2)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+/* responsive */
+@media (max-width:1040px){
+  .nav-links{display:none}
+  .hero-top,.hero-sub{grid-template-columns:1fr;gap:26px}
+  .float.f1{left:10px}.float.f2{right:10px}
+  .head{grid-template-columns:1fr;gap:16px}
+  .chain{grid-template-columns:1fr;gap:0;--tile:120px}
+  .chain::before{left:calc(32px + 59px);right:auto;top:20px;bottom:20px;width:1px;height:auto;background:repeating-linear-gradient(180deg,var(--accent-ink) 0 6px,transparent 6px 12px)}
+  .node{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;padding:0 0 18px}
+  .node h3{margin-top:0}
+  .modes-grid,.about-grid,.apply-grid{grid-template-columns:1fr;gap:48px}
+  .modes-intro{position:static}
+  .badge{right:16px}
+  .foot{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
- .wrap{padding:0 16px}.metrics .wrap{grid-template-columns:repeat(2,1fr);padding:16px;gap:12px 0}
- .metric:nth-child(2){border:0}
- .hero{padding:48px 0 44px}
- .textlink{margin:16px 0 0;display:inline-block}
- .navlinks{gap:12px;font-size:13px}
- .fields{grid-template-columns:1fr}
- .form{padding:20px}
- .concept{margin:28px 0 0}.concept img{width:100%;height:auto;border-radius:14px;border:1px solid #c7d6de;box-shadow:0 24px 60px #0c223733}.concept figcaption{font-size:13px;color:#536b7c;margin-top:10px}.concept b{color:#152b40}
-.preview{flex-direction:column;align-items:flex-start}
- .chip.power{width:100%}
+  .wrap{padding:0 18px}
+  .section{padding:84px 0 88px}
+  .apply{padding:84px 0 64px}
+  .hero{padding-top:56px}
+  .hero-meta{flex-direction:column;gap:8px}
+  .shot{margin-top:44px}
+  .float{display:none}
+  .frame{padding:6px 6px 0}.frame-bar{padding:2px 4px 6px}.frame-bar .url{display:none}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stat{padding:22px 14px 20px}
+  .stat:nth-child(odd){border-left:0;padding-left:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .stat b{font-size:30px}
+  .node{grid-template-columns:112px 1fr;gap:16px}
+  .chain{--tile:92px}
+  .chain::before{left:calc(18px + 56px)}
+  .node p{font-size:14px}.node .io{display:none}
+  .mode{grid-template-columns:44px 1fr;gap:12px}
+  .mode .meter{grid-column:2;padding-top:0}
+  .badge{position:static;margin-top:-34px;margin-left:16px;margin-right:16px;position:relative}
+  .creds{grid-template-columns:1fr 1fr 1fr}
+  .cred b{font-size:20px}
+  .form{padding:24px 20px}
+  .fields{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .nav-right .login{display:none}
+  .hide-sm{display:none}
+  .pill{font-size:12px}
 }
 </style>
 </head>
 <body>
-<div class="mockbar">Design mockup — not the live site. Form is demo-only; nothing is sent. <a href="https://droconsult.com/dr-o-apps">Live page ↗</a></div>
-<header class="nav"><div class="wrap">
- <div class="brand">Dr.O <span>Apps™</span></div>
- <nav class="navlinks" aria-label="Navigation">
-  <a href="https://droconsult.com/dr-o-apps/?lang=es" hreflang="es" lang="es">Español</a>
-  <a class="login" href="https://droconsult.com/?page_id=993">Member login ↗</a>
- </nav>
-</div></header>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mockbar">Design mockup, not the live site. The form is demo-only. <a href="https://droconsult.com/dr-o-apps">Live page ↗</a> · <a href="v1.html">Previous version</a></div>
 
-<main>
-<section class="hero"><div class="wrap hero-grid">
- <div>
-  <div class="eyebrow">App 001 / Founding pilot · Free</div>
-  <h1>Don’t just learn about engineering. Learn to engineer.</h1>
-  <p>INTRO to Mechatronics: assemble virtual machines, simulate their behavior, verify performance and generate engineering design reports. Built for curious learners, educators and industry professionals.</p>
-  <a class="btn" href="#apply">Apply for a free founding spot</a><a class="textlink" href="#how">See how it works ↓</a>
-  <div><span class="spots"><i></i>20 founding spots · Adults 18+ · English, Spanish or both</span></div>
- </div>
- <div class="panel" aria-label="How a virtual machine works">
-  <div class="label">HOW A VIRTUAL MACHINE WORKS</div>
-  <div class="chip power"><img src="img/render-power.jpg" alt="Bench power supply"><span><b>01 / POWER</b>Supply</span></div>
-  <div class="flowline" aria-hidden="true">↓</div>
-  <div class="modules">
-   <div class="chip"><img src="img/render-sensor.jpg" alt="Ultrasonic distance sensor"><span><b>02</b>Sensor</span></div>
-   <div class="chip"><img src="img/render-controller.jpg" alt="Microcontroller board"><span><b>03</b>Controller</span></div>
-   <div class="chip"><img src="img/render-actuator.jpg" alt="Stepper motor"><span><b>04</b>Actuator</span></div>
-   <div class="chip"><img src="img/render-mechanism.jpg" alt="Meshing spur gears"><span><b>05</b>Mechanism</span></div>
-  </div>
-  <p class="small">Illustrative renders. In the app you assemble virtual versions of each module.</p>
- </div>
-</div></section>
-
-<div class="metrics"><div class="wrap">
- <div class="metric"><b>12</b><span>Interactive machines</span><em>from simple to multi-stage</em></div>
- <div class="metric"><b>1,296</b><span>Virtual configurations</span><em>valid module combinations</em></div>
- <div class="metric"><b>36</b><span>Learning activities</span><em>3 per machine</em></div>
- <div class="metric"><b>3</b><span>Learning modes</span><em>guided → challenge → creative</em></div>
-</div></div>
-
-<section class="section" id="how"><div class="wrap">
- <div class="eyebrow dark">What you’ll build with</div>
- <h2>Five modules. Every machine.</h2>
- <p class="lede">Every machine in the app follows the same chain: power feeds a sensor, a controller decides, an actuator moves, and a mechanism turns that motion into useful work.</p>
- <div class="parts">
-  <div class="part"><img src="img/render-power.jpg" alt="Bench DC power supply showing voltage and current" loading="lazy"><div><b>01 POWER</b><p>Sizing voltage and current for the whole system.</p></div></div>
-  <div class="part"><img src="img/render-sensor.jpg" alt="Ultrasonic sensor module with two transducers" loading="lazy"><div><b>02 SENSOR</b><p>Measuring distance, position and limits.</p></div></div>
-  <div class="part"><img src="img/render-controller.jpg" alt="Microcontroller board with headers and chip" loading="lazy"><div><b>03 CONTROLLER</b><p>Turning sensor input into decisions.</p></div></div>
-  <div class="part"><img src="img/render-actuator.jpg" alt="Stepper motor with teal pulley" loading="lazy"><div><b>04 ACTUATOR</b><p>Producing controlled motion.</p></div></div>
-  <div class="part"><img src="img/render-mechanism.jpg" alt="Steel and teal spur gears meshing on a stand" loading="lazy"><div><b>05 MECHANISM</b><p>Transmitting force, speed and torque.</p></div></div>
- </div>
- <figure class="concept"><img src="img/render-app-concept.jpg" alt="Concept of the machine builder: module library, wired machine canvas, and a simulation panel with pass/review checks" loading="lazy" width="1600" height="1000"><figcaption><b>Concept, not the final app.</b> Shows the idea: pick modules, wire the machine, run the simulation, check the spec, generate a report.</figcaption></figure>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
- <div class="eyebrow dark">The learning experience</div>
- <h2>From understanding to engineering practice.</h2>
- <div class="cards">
-  <div class="card"><b>01 / Guided learning</b><p>Build a prescribed machine step by step.</p><span class="tag">Start here</span></div>
-  <div class="card"><b>02 / Engineering challenge</b><p>Select modules independently and verify the result.</p><span class="tag">Test yourself</span></div>
-  <div class="card"><b>03 / Creative design</b><p>Explore compatible configurations and document your design.</p><span class="tag">Design report</span></div>
- </div>
- <p class="note">Functional educational simulation only; not a substitute for supervised physical labs or engineering safety validation.</p>
-</div></section>
-
-<section class="section about"><div class="wrap about-grid">
- <figure style="margin:0">
-  <img src="img/stock-workshop.jpg" alt="Engineers in safety glasses building a robot together at a workshop bench" loading="lazy" width="1400" height="933">
-  <figcaption class="figcap">Stock photo: Mikhail Nilov / Pexels. Replace with a photo of Dr.O teaching.</figcaption>
- </figure>
- <div>
-  <div class="eyebrow dark">Who’s behind it</div>
-  <h2>Built by Dr.O, an engineer who teaches.</h2>
-  <p class="lede"><span class="todo">[2–3 sentences: Dr.O’s degree, years in industry, what they’ve built, why they made this app.]</span></p>
-  <div class="creds">
-   <div class="cred"><b><span class="todo">[#]</span></b>Udemy students</div>
-   <div class="cred"><b><span class="todo">[4.x ★]</span></b>Course rating</div>
-   <div class="cred"><b><span class="todo">[#]</span></b>Years in engineering</div>
+<header class="nav">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Dr.O Apps home"><span class="brand-mark" aria-hidden="true"></span>Dr.O <span>Apps™</span></a>
+  <nav class="nav-links" aria-label="Sections">
+   <a href="#modules">Modules</a>
+   <a href="#modes">How you learn</a>
+   <a href="#about">About</a>
+  </nav>
+  <div class="nav-right">
+   <a class="lang" href="https://droconsult.com/dr-o-apps/?lang=es" hreflang="es" lang="es">ES</a>
+   <a class="login" href="https://droconsult.com/?page_id=993">Log in</a>
+   <a class="btn btn-primary btn-sm" href="#apply">Apply free</a>
   </div>
  </div>
-</div></section>
+</header>
 
-<section class="section application" id="apply"><div class="wrap apply-grid">
- <div>
-  <div class="eyebrow">Founding pilot</div>
-  <h2>Become a founding pilot member.</h2>
-  <p class="lede">A free 2–4 week pilot. Complete selected activities, short assessments and feedback. No prior engineering experience required.</p>
-  <ol class="steps">
-   <li><strong>Apply</strong> (takes about 1 minute).</li>
-   <li><strong>Dr.O reviews</strong> every request personally.</li>
-   <li><strong>If selected</strong>, you get a personal login and set your own password.</li>
-   <li><strong>Learn and give feedback</strong> for 2–4 weeks.</li>
-  </ol>
-  <p class="small">Applying doesn’t create an account or guarantee a spot.</p>
- </div>
- <div class="form">
-  <h2>Apply for a founding spot</h2>
-  <p class="small" style="color:#536b7c;margin:0">All fields required.</p>
-  <form id="pilot" novalidate>
-   <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-   <div class="fields">
-    <div class="field wide"><label for="rfname">Preferred name</label><input id="rfname" name="applicant_name" required maxlength="120" minlength="2" autocomplete="name"></div>
-    <div class="field wide"><label for="rfemail">Email address</label><input id="rfemail" name="email" type="email" required maxlength="254" autocomplete="email"></div>
-    <div class="field"><label for="rflang">Learning language</label><select id="rflang" name="language" required><option value="">Select</option><option value="en">English</option><option value="es">Español</option><option value="bilingual">EN + ES</option></select></div>
-    <div class="field"><label for="rfprofile">Your background</label><select id="rfprofile" name="profile" required><option value="">Select</option><option value="student">Student</option><option value="educator">Educator</option><option value="industry">Technician / industry</option><option value="enthusiast">Technology enthusiast</option><option value="other">Other</option></select></div>
-    <div class="field wide"><label for="rfsource">How did you hear about us?</label><select id="rfsource" name="source" required><option value="">Select</option><option value="youtube">YouTube</option><option value="mailchimp">Email newsletter</option><option value="udemy-en">Udemy (English)</option><option value="udemy-es">Udemy (Español)</option><option value="other">Other</option></select></div>
+<main id="main">
+<section class="hero on-dark" id="top">
+ <div class="wrap">
+  <div class="pill reveal"><span class="dot"></span><b>App 001</b> INTRO to Mechatronics<span class="hide-sm"> · founding pilot</span></div>
+  <h1 class="reveal d1">Don’t just learn about engineering. <em>Learn to engineer.</em></h1>
+  <div class="hero-sub">
+   <p class="reveal d2">Assemble virtual machines, simulate how they behave, verify them against a spec and <strong>generate a real engineering design report</strong>. Built for curious learners, educators and industry professionals.</p>
+   <div class="hero-cta reveal d3">
+    <a class="btn btn-primary" href="#apply">Apply for a free spot <span class="arr" aria-hidden="true">→</span></a>
+    <a class="link" href="#modules">See how it works</a>
    </div>
-   <label class="check"><input type="checkbox" name="adult" value="yes" required><span>I am 18 years of age or older.</span></label>
-   <label class="check"><input type="checkbox" name="consent" value="yes" required><span>DrOConsult may use these details to review my application and contact me about this pilot.</span></label>
-   <p class="privacy">We store your details only to coordinate the pilot. No public display, no automatic marketing list. We aim to delete unneeded applications within 90 days after the pilot ends. To withdraw or request deletion, <a href="#contact">contact us</a>. Hosting security logs and backups may follow separate retention rules.</p>
-   <button class="btn" type="submit">Submit application</button>
-   <div class="demo-msg" id="demoMsg" role="status">Demo only: the form is valid, but nothing was sent. On the live site this posts to WordPress with a freshly fetched nonce.</div>
-  </form>
+  </div>
+  <div class="hero-meta reveal d3"><span>20 founding spots</span><span>Adults 18+</span><span>English · Español · both</span><span>2–4 week pilot</span></div>
+
+  <div class="shot reveal d4">
+   <div class="frame">
+    <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">apps.droconsult.com/intro/machines/04</span></div>
+    <img src="img/render-app-concept.jpg" width="1600" height="1000" alt="Concept of the machine builder: module library on the left, a wired machine of power, controller, sensor, actuator and gear modules in the middle, and a simulation panel with pass and review checks on the right">
+   </div>
+   <div class="float f1" aria-hidden="true"><span class="ok">PASS</span><span>Opens within spec<small>3.4 s · target &lt; 4 s</small></span></div>
+   <div class="float f2" aria-hidden="true"><span class="ok" style="color:var(--warn);background:#e0a2451f">REVIEW</span><span>Torque margin<small>1.4× · target ≥ 1.5×</small></span></div>
+   <span class="concept-tag">Concept · not the final app</span>
+  </div>
  </div>
-</div></section>
+</section>
+
+<section class="stats" aria-label="Pilot at a glance">
+ <div class="wrap">
+  <div class="stat reveal"><b>12</b><span>Interactive machines</span><small>simple to multi-stage</small></div>
+  <div class="stat reveal d1"><b>1,296</b><span>Virtual configurations</span><small>valid module combinations</small></div>
+  <div class="stat reveal d2"><b>36</b><span>Learning activities</span><small>3 per machine</small></div>
+  <div class="stat reveal d3"><b>3</b><span>Learning modes</span><small>guided → challenge → creative</small></div>
+ </div>
+</section>
+
+<section class="section" id="modules">
+ <div class="wrap">
+  <div class="head">
+   <div><span class="label">The machine chain</span><h2 class="reveal">Five modules. Every machine.</h2></div>
+   <p class="reveal d1">Every machine in the app follows the same chain. Learn it once and you can read any mechatronic system, from a sliding gate to a 3D printer.</p>
+  </div>
+  <div class="chain">
+   <article class="node reveal"><div class="tile"><img src="img/render-power.jpg" alt="Bench DC power supply showing 12.00 volts and 0.85 amps" loading="lazy"><span class="num">01</span></div><div><h3>Power</h3><p>Size voltage and current for the whole system.</p><span class="io">out → V, A</span></div></article>
+   <article class="node reveal d1"><div class="tile"><img src="img/render-sensor.jpg" alt="Ultrasonic sensor module with two transducers" loading="lazy"><span class="num">02</span></div><div><h3>Sensor</h3><p>Measure distance, position and limits.</p><span class="io">out → signal</span></div></article>
+   <article class="node reveal d2"><div class="tile"><img src="img/render-controller.jpg" alt="Microcontroller board with headers and chip" loading="lazy"><span class="num">03</span></div><div><h3>Controller</h3><p>Turn sensor input into decisions.</p><span class="io">out → step / dir</span></div></article>
+   <article class="node reveal d3"><div class="tile"><img src="img/render-actuator.jpg" alt="Stepper motor with teal pulley" loading="lazy"><span class="num">04</span></div><div><h3>Actuator</h3><p>Produce controlled motion.</p><span class="io">out → torque</span></div></article>
+   <article class="node reveal d4"><div class="tile"><img src="img/render-mechanism.jpg" alt="Steel and teal spur gears meshing on a stand" loading="lazy"><span class="num">05</span></div><div><h3>Mechanism</h3><p>Transmit force, speed and torque.</p><span class="io">out → work</span></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section modes" id="modes">
+ <div class="wrap modes-grid">
+  <div class="modes-intro">
+   <span class="label">How you learn</span>
+   <h2 class="h2 reveal">From understanding to engineering practice.</h2>
+   <p class="reveal d1">Each machine has three modes. You move from following steps, to meeting a spec on your own, to designing something new.</p>
+   <p class="fine">Educational simulation only. Not a substitute for supervised physical labs or engineering safety validation.</p>
+  </div>
+  <ol class="mode-list">
+   <li class="mode reveal"><span class="n">01</span><div><h3>Guided learning</h3><p>Build a prescribed machine step by step, with each module explained as you place it.</p><span class="out">Start here</span></div><span class="meter" aria-label="Difficulty 1 of 3"><i class="on"></i><i></i><i></i></span></li>
+   <li class="mode reveal d1"><span class="n">02</span><div><h3>Engineering challenge</h3><p>Get a spec, choose the modules yourself, run the simulation and verify the result passes.</p><span class="out">Test yourself</span></div><span class="meter" aria-label="Difficulty 2 of 3"><i class="on"></i><i class="on"></i><i></i></span></li>
+   <li class="mode reveal d2"><span class="n">03</span><div><h3>Creative design</h3><p>Explore any compatible configuration and document your design in a generated engineering report.</p><span class="out">Design report</span></div><span class="meter" aria-label="Difficulty 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="wrap about-grid">
+  <figure class="photo reveal" style="margin:0">
+   <img src="img/stock-workshop.jpg" alt="Engineers in safety glasses building a robot together at a workshop bench" loading="lazy" width="1400" height="933">
+   <div class="badge"><span class="label">Founding pilot</span><b>Reviewed personally by Dr.O</b><small>Every application, every cohort</small></div>
+   <figcaption>Stock photo: Mikhail Nilov / Pexels. Replace with a photo of Dr.O teaching.</figcaption>
+  </figure>
+  <div class="about-copy">
+   <span class="label">Who’s behind it</span>
+   <h2 class="h2 reveal">Built by Dr.O, an engineer who teaches.</h2>
+   <p class="lede reveal d1"><span class="todo">[2–3 sentences: Dr.O’s degree, years in industry, what they’ve built, why they made this app.]</span></p>
+   <div class="creds reveal d2">
+    <div class="cred"><b><span class="todo">[#]</span></b><span>Udemy students</span></div>
+    <div class="cred"><b><span class="todo">[4.x]</span></b><span>Course rating</span></div>
+    <div class="cred"><b><span class="todo">[#]</span></b><span>Years in engineering</span></div>
+   </div>
+  </div>
+ </div>
+</section>
 </main>
 
-<footer id="contact"><div class="wrap">
- <div class="foot">
-  <div><strong>Dr.O Apps™ / DrOConsult</strong>Applied engineering education.<br><a href="https://droconsult.com/">DrOConsult.com</a></div>
-  <div><strong>The app line</strong><ul>
-   <li>INTRO: fundamentals (pilot now)</li>
-   <li>PLUS: <span class="todo">[one line]</span></li>
-   <li>PRO: <span class="todo">[one line]</span></li></ul></div>
-  <div><strong>Contact</strong><ul>
-   <li><a href="mailto:hello@example.com"><span class="todo">[contact email]</span></a></li>
-   <li><a href="https://droconsult.com/?page_id=993">Member login</a></li></ul></div>
- </div>
- <div class="credits">Module renders and app concept: original illustrations made for this mockup; app concept is illustrative, not a screenshot. Workshop photo: <a href="https://www.pexels.com/photo/people-in-a-workshop-9242832/">Mikhail Nilov / Pexels</a>.</div>
-</div></footer>
+<div class="closing on-dark">
+ <section class="apply" id="apply" aria-labelledby="apply-h">
+  <div class="wrap apply-grid">
+   <div>
+    <span class="label">Founding pilot · free</span>
+    <h2 class="h2" id="apply-h">Become one of the first 20.</h2>
+    <p>A free 2–4 week pilot. Complete selected activities, short assessments and give feedback that shapes the app. No prior engineering experience required.</p>
+    <ol class="timeline">
+     <li><b>Apply <span class="t">~1 min</span></b>Tell us your background and language.</li>
+     <li><b>Dr.O reviews</b>Every request is read personally.</li>
+     <li><b>Get your login</b>If selected, you set your own password.</li>
+     <li><b>Learn and give feedback <span class="t">2–4 weeks</span></b>Work through machines at your own pace.</li>
+    </ol>
+    <p class="fine-d">Applying doesn’t create an account or guarantee a spot.</p>
+   </div>
+
+   <div class="form" id="formCard">
+    <form id="pilot" novalidate>
+     <div class="form-head"><h3>Apply for a founding spot</h3><span>All fields required</span></div>
+     <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+     <div class="fields">
+      <div class="field wide"><label for="rfname">Preferred name</label><input id="rfname" name="applicant_name" required maxlength="120" minlength="2" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name">Enter at least 2 characters.</span></div>
+      <div class="field wide"><label for="rfemail">Email address</label><input id="rfemail" name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email">Enter a valid email, like name@example.com.</span></div>
+      <div class="field"><label for="rflang">Learning language</label><select id="rflang" name="language" required aria-describedby="e-lang"><option value="">Choose…</option><option value="en">English</option><option value="es">Español</option><option value="bilingual">English + Español</option></select><span class="err" id="e-lang">Choose a language.</span></div>
+      <div class="field"><label for="rfprofile">Your background</label><select id="rfprofile" name="profile" required aria-describedby="e-prof"><option value="">Choose…</option><option value="student">Student</option><option value="educator">Educator</option><option value="industry">Technician / industry</option><option value="enthusiast">Technology enthusiast</option><option value="other">Other</option></select><span class="err" id="e-prof">Choose your background.</span></div>
+      <div class="field wide"><label for="rfsource">How did you hear about us?</label><select id="rfsource" name="source" required aria-describedby="e-src"><option value="">Choose…</option><option value="youtube">YouTube</option><option value="mailchimp">Email newsletter</option><option value="udemy-en">Udemy (English)</option><option value="udemy-es">Udemy (Español)</option><option value="other">Other</option></select><span class="err" id="e-src">Choose one.</span></div>
+     </div>
+     <div class="checks">
+      <label class="check"><input type="checkbox" name="adult" value="yes" required><span>I am 18 years of age or older.</span></label>
+      <label class="check"><input type="checkbox" name="consent" value="yes" required><span>DrOConsult may use these details to review my application and contact me about this pilot.</span></label>
+     </div>
+     <p class="privacy">We store your details only to coordinate the pilot: no public display, no automatic marketing list. We aim to delete unneeded applications within 90 days after the pilot ends. To withdraw or request deletion, <a href="#contact">contact us</a>. Hosting logs and backups may follow separate retention rules.</p>
+     <button class="btn btn-primary submit" type="submit"><span class="spinner" aria-hidden="true"></span><span class="lbl">Submit application</span></button>
+    </form>
+    <div class="success" role="status" aria-live="polite">
+     <div class="tick" aria-hidden="true"></div>
+     <h3>Application received.</h3>
+     <p>Dr.O reviews every request personally. If you’re selected, you’ll get an email with a link to set your password.</p>
+     <p class="demo">Demo only: nothing was sent.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <footer id="contact">
+  <div class="wrap">
+   <div class="foot">
+    <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Dr.O <span>Apps™</span></a><p style="margin:0;max-width:30ch">Applied engineering education by DrOConsult.</p></div>
+    <div><h4>The app line</h4><ul><li>INTRO · fundamentals (pilot)</li><li>PLUS · <span class="todo">[one line]</span></li><li>PRO · <span class="todo">[one line]</span></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:hello@example.com"><span class="todo">[contact email]</span></a></li><li><a href="https://droconsult.com/">DrOConsult.com</a></li><li><a href="https://droconsult.com/?page_id=993">Member login</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#"><span class="todo">[Privacy policy]</span></a></li><li><a href="#"><span class="todo">[Terms]</span></a></li></ul></div>
+   </div>
+   <div class="credits"><span>© 2026 DrOConsult. Dr.O Apps is a trademark of DrOConsult.</span><span>Renders and app concept made for this mockup. Photo: <a href="https://www.pexels.com/photo/people-in-a-workshop-9242832/">Mikhail Nilov / Pexels</a>.</span></div>
+  </div>
+ </footer>
+</div>
 
 <script>
-document.getElementById('pilot').addEventListener('submit',function(e){
-  e.preventDefault();
-  if(!this.reportValidity())return;
-  document.getElementById('demoMsg').style.display='block';
-});
+// reveal on scroll
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+// form: inline validation + demo success
+(function(){
+  var f=document.getElementById('pilot'),card=document.getElementById('formCard');
+  function check(el){
+    var wrap=el.closest('.field')||el.closest('.check'); if(!wrap) return true;
+    var ok=el.checkValidity(); wrap.classList.toggle('invalid',!ok);
+    el.setAttribute('aria-invalid',ok?'false':'true'); return ok;
+  }
+  f.querySelectorAll('input,select').forEach(function(el){
+    el.addEventListener('blur',function(){ if(el.value) check(el); });
+    el.addEventListener('input',function(){ var w=el.closest('.invalid'); if(w) check(el); });
+    el.addEventListener('change',function(){ var w=el.closest('.invalid'); if(w) check(el); });
+  });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var first=null;
+    f.querySelectorAll('[required]').forEach(function(el){ if(!check(el)&&!first) first=el; });
+    if(first){ first.focus(); return; }
+    var b=f.querySelector('.submit'); b.disabled=true; b.querySelector('.lbl').textContent='Sending…';
+    setTimeout(function(){ card.classList.add('done'); card.querySelector('.success h3').setAttribute('tabindex','-1'); card.querySelector('.success h3').focus(); },700);
+  });
+})();
 </script>
 </body>
 </html>
