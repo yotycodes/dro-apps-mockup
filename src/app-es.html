@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1600px;height:1000px;background:#081a2b;font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;color:#dbe7ee;overflow:hidden}
+.app{display:grid;grid-template-rows:56px 1fr;height:100%}
+.top{display:flex;align-items:center;gap:18px;padding:0 20px;background:#0c2237;border-bottom:1px solid #1f3a50}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:18px;color:#fff}.logo span{color:#69ddd0}
+.crumb{color:#8fa8b9;font-size:13px}.crumb b{color:#fff;font-weight:600}
+.modes{margin-left:auto;display:flex;background:#081a2b;border:1px solid #1f3a50;border-radius:8px;padding:3px}
+.modes div{padding:5px 12px;border-radius:6px;font-size:12.5px;color:#8fa8b9}
+.modes .on{background:#15354b;color:#66e0cc;font-weight:650}
+.avatar{width:30px;height:30px;border-radius:50%;background:#1f9e8c;display:grid;place-items:center;font-weight:700;font-size:12px;color:#06231f}
+.main{display:grid;grid-template-columns:250px 1fr 360px;min-height:0}
+.side{background:#0b1f32;border-right:1px solid #1f3a50;padding:16px}
+.h{font-size:11px;letter-spacing:.12em;color:#7d93a5;font-weight:700;margin:4px 0 10px}
+.mod{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid #1f3a50;border-radius:10px;margin-bottom:8px;background:#0f2840}
+.mod img{width:62px;height:46px;object-fit:cover;border-radius:7px}
+.mod b{display:block;font-size:10.5px;letter-spacing:.08em;color:#66e0cc}
+.mod small{color:#8fa8b9;font-size:11.5px}
+.mod.sel{border-color:#66e0cc;box-shadow:0 0 0 3px #66e0cc22}
+.variant{margin-top:16px;font-size:12.5px;color:#8fa8b9}
+.variant .opt{display:flex;justify-content:space-between;padding:7px 10px;border-radius:7px;border:1px solid #1f3a50;margin-top:6px}
+.variant .opt.on{border-color:#66e0cc;color:#dbe7ee}
+.canvas{position:relative;background:#0a1d2e;background-image:radial-gradient(#1b3449 1px,transparent 1px);background-size:22px 22px;padding:22px}
+.ctitle{display:flex;align-items:baseline;gap:12px}
+.ctitle h1{margin:0;font-size:20px;color:#fff;letter-spacing:-.02em}
+.ctitle span{color:#7d93a5;font-size:13px}
+.step{position:absolute;right:22px;top:20px;background:#15354b;border:1px solid #2e5468;border-radius:99px;padding:5px 12px;font-size:12px;color:#c6d7e4}
+.node{position:absolute;width:196px;background:#0f2840;border:1px solid #2e5468;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px #0006}
+.node img{width:100%;height:118px;object-fit:cover;display:block}
+.node .t{padding:8px 11px 10px}
+.node b{font-size:10.5px;letter-spacing:.09em;color:#66e0cc;display:block}
+.node .n{font-weight:650;color:#fff;font-size:13.5px}
+.node .s{font-size:11.5px;color:#8fa8b9}
+.node.active{border-color:#66e0cc;box-shadow:0 0 0 3px #66e0cc33,0 12px 30px #0006}
+.ok{color:#66e0cc}.warn{color:#e8a745}
+svg.wires{position:absolute;inset:0;pointer-events:none}
+.toolbar{position:absolute;left:22px;bottom:20px;display:flex;gap:8px}
+.tb{background:#0f2840;border:1px solid #2e5468;border-radius:8px;padding:7px 12px;font-size:12.5px;color:#c6d7e4}
+.run{position:absolute;right:22px;bottom:20px;background:#66e0cc;color:#0c2237;font-weight:750;border-radius:8px;padding:10px 18px;font-size:14px}
+.panel{background:#0b1f32;border-left:1px solid #1f3a50;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.card{background:#0f2840;border:1px solid #1f3a50;border-radius:12px;padding:14px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:#0b1f32;border:1px solid #1f3a50;border-radius:9px;padding:9px 11px}
+.kpi b{display:block;font-size:20px;color:#fff;letter-spacing:-.02em}
+.kpi span{font-size:11px;color:#7d93a5}
+.check{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #1a3247;font-size:13px}
+.check:last-child{border:0}
+.pill{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px}
+.pill.ok{background:#66e0cc22}.pill.warn{background:#e8a74522}
+.report{display:flex;justify-content:center;background:transparent;border:1px solid #66e0cc;color:#66e0cc;border-radius:9px;padding:10px;font-weight:700}
+</style></head>
+<body><div class="app">
+<div class="top">
+ <div class="logo">Dr.O <span>Apps™</span></div>
+ <div class="crumb">INTRO a la Mecatrónica / Máquinas / <b>04 · Portón corredizo automático</b></div>
+ <div class="modes"><div>Guiado</div><div class="on">Desafío</div><div>Creativo</div></div>
+ <div class="avatar">AL</div>
+</div>
+<div class="main">
+ <aside class="side">
+  <div class="h">BIBLIOTECA DE MÓDULOS</div>
+  <div class="mod"><img src="../img/render-power.jpg"><div><b>01 ENERGÍA</b><small>Fuente 12 V CD</small></div></div>
+  <div class="mod"><img src="../img/render-sensor.jpg"><div><b>02 SENSOR</b><small>Ultrasónico, 2–400 cm</small></div></div>
+  <div class="mod"><img src="../img/render-controller.jpg"><div><b>03 CONTROLADOR</b><small>MCU de 8 bits</small></div></div>
+  <div class="mod sel"><img src="../img/render-actuator.jpg"><div><b>04 ACTUADOR</b><small>Paso a paso, 1.8°/paso</small></div></div>
+  <div class="mod"><img src="../img/render-mechanism.jpg"><div><b>05 MECANISMO</b><small>Engranes rectos 2:1</small></div></div>
+  <div class="variant"><div class="h" style="margin-top:6px">OPCIONES DE ACTUADOR</div>
+   <div class="opt">Motorreductor CD<span>—</span></div>
+   <div class="opt on">Paso a paso 0.45 N·m<span class="ok">✓</span></div>
+   <div class="opt">Servo 180°<span>—</span></div>
+  </div>
+ </aside>
+
+ <section class="canvas">
+  <div class="ctitle"><h1>Portón corredizo automático</h1><span>Desafío · elige los módulos</span></div>
+  <div class="step">Meta: abrir 1.2 m en &lt; 4 s · detenerse a 30 cm del obstáculo</div>
+  <svg class="wires" viewBox="0 0 990 944">
+   <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#66e0cc"/></marker></defs>
+   <g fill="none" stroke="#66e0cc" stroke-width="2.2" stroke-dasharray="6 6" opacity=".85">
+    <path d="M240 240 L346 240" marker-end="url(#a)"/>
+    <path d="M650 285 L554 285" marker-end="url(#a)"/>
+    <path d="M450 354 L450 502" marker-end="url(#a)"/>
+    <path d="M140 354 C 140 560, 240 600, 344 600" marker-end="url(#a)"/>
+    <path d="M550 600 L644 600" marker-end="url(#a)"/>
+   </g>
+   <g font-size="11" fill="#8fa8b9" font-family="system-ui">
+    <text x="262" y="230">energía</text><text x="566" y="275">distancia</text><text x="460" y="432">paso / dir</text><text x="150" y="480">12 V</text><text x="578" y="590">par</text>
+   </g>
+  </svg>
+  <div class="node" style="left:42px;top:170px"><img src="../img/render-power.jpg"><div class="t"><b>01 ENERGÍA</b><div class="n">Fuente 12 V · 2 A</div><div class="s ok">● consumo 9.6 / 24 W</div></div></div>
+  <div class="node" style="left:352px;top:170px"><img src="../img/render-controller.jpg"><div class="t"><b>03 CONTROLADOR</b><div class="n">MCU de 8 bits</div><div class="s ok">● ciclo 5 ms</div></div></div>
+  <div class="node" style="left:652px;top:170px;width:180px"><img src="../img/render-sensor.jpg"><div class="t"><b>02 SENSOR</b><div class="n">Ultrasónico</div><div class="s ok">● rango 2–400 cm</div></div></div>
+  <div class="node active" style="left:352px;top:510px"><img src="../img/render-actuator.jpg"><div class="t"><b>04 ACTUADOR</b><div class="n">Paso a paso 0.45 N·m</div><div class="s warn">● margen de par 1.4×</div></div></div>
+  <div class="node" style="left:652px;top:510px;width:180px"><img src="../img/render-mechanism.jpg"><div class="t"><b>05 MECANISMO</b><div class="n">Engranes rectos 2:1</div><div class="s ok">● salida 0.9 N·m</div></div></div>
+  <div class="toolbar"><div class="tb">↶ Deshacer</div><div class="tb">Ajuste ✓</div><div class="tb">Notas</div></div>
+  <div class="run">▶ Ejecutar simulación</div>
+ </section>
+
+ <aside class="panel">
+  <div class="card">
+   <div class="h">SIMULACIÓN · 10 s</div>
+   <svg viewBox="0 0 320 150" width="100%">
+    <g stroke="#1a3247"><line x1="30" y1="20" x2="310" y2="20"/><line x1="30" y1="60" x2="310" y2="60"/><line x1="30" y1="100" x2="310" y2="100"/><line x1="30" y1="130" x2="310" y2="130" stroke="#2e5468"/></g>
+    <path d="M30 130 C 70 130, 90 125, 120 95 S 170 30, 200 26 L 240 26 C 255 26, 262 60, 270 100 L 310 128" fill="none" stroke="#66e0cc" stroke-width="2.5"/>
+    <path d="M30 40 L 150 40 L 165 112 L 250 112 L 262 44 L 310 44" fill="none" stroke="#e8a745" stroke-width="2" stroke-dasharray="4 4"/>
+    <g font-size="10" fill="#7d93a5" font-family="system-ui"><text x="30" y="146">0 s</text><text x="290" y="146">10 s</text><text x="0" y="24">1.2 m</text><text x="10" y="133">0</text></g>
+   </svg>
+   <div style="display:flex;gap:14px;font-size:11.5px;color:#8fa8b9"><span><span class="ok">━</span> posición del portón</span><span><span class="warn">┅</span> distancia al obstáculo</span></div>
+  </div>
+  <div class="kpis">
+   <div class="kpi"><b>3.4 s</b><span>apertura (meta &lt; 4 s)</span></div>
+   <div class="kpi"><b>22 cm</b><span>distancia de paro</span></div>
+   <div class="kpi"><b>9.6 W</b><span>potencia pico</span></div>
+   <div class="kpi"><b>1.4×</b><span>margen de par</span></div>
+  </div>
+  <div class="card">
+   <div class="h">VERIFICACIÓN</div>
+   <div class="check">Abre dentro de la meta<span class="pill ok">CUMPLE</span></div>
+   <div class="check">Se detiene antes del obstáculo<span class="pill ok">CUMPLE</span></div>
+   <div class="check">Consumo de energía<span class="pill ok">CUMPLE</span></div>
+   <div class="check">Margen de par ≥ 1.5×<span class="pill warn">REVISAR</span></div>
+  </div>
+  <div class="report">⎙ Generar reporte de diseño</div>
+ </aside>
+</div></div></body></html>

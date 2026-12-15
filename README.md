@@ -2,7 +2,7 @@
 
 Static redesign mockup of https://droconsult.com/dr-o-apps. **Not the live site.** The form is demo-only and sends nothing.
 
-Live preview: https://yotycodes.github.io/dro-apps-mockup/ (pro edit) · previous version: https://yotycodes.github.io/dro-apps-mockup/v1.html
+Live preview: https://yotycodes.github.io/dro-apps-mockup/ (pro edit, EN) · Spanish: https://yotycodes.github.io/dro-apps-mockup/es.html · previous version: https://yotycodes.github.io/dro-apps-mockup/v1.html
 
 ## What changed vs. live page
 
@@ -59,3 +59,11 @@ Images:
 - `img/stock-workshop.jpg`: [People in a Workshop](https://www.pexels.com/photo/people-in-a-workshop-9242832/) by Mikhail Nilov, [Pexels license](https://www.pexels.com/license/) (free, attribution not required). Placeholder until there's a photo of Dr.O.
 
 Re-render: serve `src/` over HTTP, open `parts.html?part=power` etc. at 1200×900 (chain: 2400×1260) and screenshot.
+
+## Spanish version
+
+`es.html` is generated from `index.html` by `src/make_es.py` (exact string pairs; the script fails if any English string is missing, so the two pages can't drift). After editing `index.html`, run:
+
+    python3 src/make_es.py .
+
+Spanish matches the live site's register (tú, "reportes", Latin American terms). The app concept has its own Spanish render: `img/render-app-concept-es.jpg` (`src/app-es.html`).

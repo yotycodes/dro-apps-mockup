@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- MOCKUP: noindex so this copy never competes with droconsult.com. -->
+<meta name="robots" content="noindex,nofollow">
+<title>Dr.O Apps™ | INTRO a la Mecatrónica</title>
+<meta name="description" content="INTRO a la Mecatrónica: arma máquinas virtuales con módulos de energía, sensor, controlador, actuador y mecanismo, simúlalas y genera reportes de diseño de ingeniería. Piloto fundador gratuito, 20 lugares, en español o inglés.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Dr.O Apps™ | INTRO a la Mecatrónica: piloto fundador gratuito">
+<meta property="og:description" content="No solo aprendas sobre ingeniería. Aprende a hacer ingeniería. 20 lugares gratuitos, en español o inglés.">
+<meta property="og:image" content="https://yotycodes.github.io/dro-apps-mockup/img/render-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1e30">
+<link rel="alternate" hreflang="en" href="https://yotycodes.github.io/dro-apps-mockup/">
+<link rel="alternate" hreflang="es" href="https://yotycodes.github.io/dro-apps-mockup/es.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1e30'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%2363d9c6' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1e30; --ink-2:#10283d; --ink-3:#173650; --line-d:#24445c;
+  --paper:#f4f7f8; --paper-2:#eaf0f2; --white:#fff; --line:#d7e2e7;
+  --text:#11263a; --text-2:#41596c; --text-3:#6d8293;
+  --on-dark:#e9f1f5; --on-dark-2:#a9bfcd; --on-dark-3:#7d95a6;
+  --accent:#63d9c6; --accent-ink:#0a6e5f; --accent-soft:#e3f5f1;
+  --warn:#e0a245;
+  --r-sm:8px; --r-md:12px; --r-lg:18px;
+  --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--warn);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--accent);color:var(--ink);padding:10px 14px;border-radius:var(--r-sm);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.mono{font-family:var(--mono);font-feature-settings:"tnum";letter-spacing:0}
+.label{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--accent-ink)}
+.on-dark .label{color:var(--accent)}
+
+/* mock notice */
+.mockbar{background:var(--warn);color:#241703;font-size:12.5px;text-align:center;padding:6px 16px;font-weight:500}
+.mockbar a{font-weight:600}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ink) 86%,transparent);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid #ffffff12;color:var(--on-dark)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.brand-mark{width:22px;height:22px;border-radius:7px;background:var(--ink-3);display:grid;place-items:center;box-shadow:inset 0 0 0 1px #ffffff1a}
+.brand-mark::after{content:"";width:10px;height:10px;border-radius:50%;border:2.5px solid var(--accent)}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;gap:22px;font-size:14px;color:var(--on-dark-2)}
+.nav-links a{text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-links a{position:relative}
+.nav-links a.active{color:#fff}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:2px;background:var(--accent);border-radius:2px}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:14px}
+.langs{display:inline-flex;border:1px solid #ffffff1f;border-radius:8px;padding:2px;font-family:var(--mono);font-size:12px}
+.langs a{padding:4px 8px;border-radius:6px;text-decoration:none;color:var(--on-dark-3);transition:color .2s,background-color .2s}
+.langs a:hover{color:#fff}
+.langs a[aria-current]{background:#ffffff14;color:#fff}
+.nav-right .login{color:var(--on-dark-2);text-decoration:none}
+
+/* buttons */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--sans);letter-spacing:-.01em;padding:14px 20px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;transition:transform .18s var(--ease),background-color .2s,box-shadow .2s}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn-primary{background:var(--accent);color:var(--ink);box-shadow:0 1px 0 #ffffff55 inset,0 10px 24px -10px #63d9c680}
+.btn-primary:hover{background:#7be3d2;box-shadow:0 1px 0 #ffffff55 inset,0 14px 30px -10px #63d9c6a0}
+.btn-primary .arr{transition:transform .2s var(--ease)}
+.btn-primary:hover .arr{transform:translateX(3px)}
+.btn-sm{padding:10px 14px;font-size:14px;border-radius:9px}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink-3)}
+.link{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;opacity:.85;transition:opacity .2s}
+.link:hover{opacity:1}
+
+/* hero */
+.hero{position:relative;background:var(--ink);color:var(--on-dark);overflow:hidden;padding:88px 0 0}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 55% at 78% 18%,#1f4a62 0%,transparent 70%),
+  radial-gradient(40% 40% at 8% 90%,#12344a 0%,transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000 0%,transparent 75%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+.pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--on-dark-2);border:1px solid var(--line-d);background:#ffffff06;border-radius:99px;padding:6px 12px 6px 8px}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #63d9c626}
+.pill b{color:var(--on-dark);font-weight:600}
+.hero h1{font-size:clamp(44px,7.2vw,92px);line-height:.98;letter-spacing:-.055em;font-weight:700;margin:22px 0 0;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+:lang(es) .hero h1{font-size:clamp(40px,6.3vw,82px);max-width:15ch}
+:lang(es) .head h2,:lang(es) .h2{font-size:clamp(30px,4vw,50px)}
+.hero-sub{display:grid;grid-template-columns:minmax(0,560px) auto;gap:48px;align-items:end;margin-top:30px}
+.hero-sub p{margin:0;font-size:18.5px;line-height:1.55;color:var(--on-dark-2);max-width:56ch}
+.hero-sub p strong{color:var(--on-dark);font-weight:600}
+.hero-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.hero-cta .link{color:var(--on-dark)}
+.hero-meta{display:flex;gap:26px;margin-top:30px;font-family:var(--mono);font-size:12.5px;color:var(--on-dark-3)}
+.hero-meta span::before{content:"";display:inline-block;width:5px;height:5px;background:var(--accent);border-radius:1px;margin-right:9px;vertical-align:2px}
+
+.shot{position:relative;margin:64px auto 0;max-width:1100px}
+.frame{border-radius:var(--r-lg) var(--r-lg) 0 0;background:#0e2438;border:1px solid #2a4b63;border-bottom:0;padding:10px 10px 0;box-shadow:0 -30px 80px -40px #63d9c63d,0 40px 120px #020c16}
+.frame-bar{display:flex;align-items:center;gap:7px;padding:2px 6px 10px}
+.frame-bar i{width:10px;height:10px;border-radius:50%;background:#2a4b63}
+.frame-bar .url{margin-left:12px;font-family:var(--mono);font-size:11.5px;color:var(--on-dark-3);background:#0a1c2c;border-radius:6px;padding:3px 10px}
+.frame img{border-radius:10px 10px 0 0;width:100%;height:auto}
+.float{position:absolute;display:flex;align-items:center;gap:10px;background:#0f2a40e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #33607c;border-radius:12px;padding:10px 14px;font-size:13px;color:var(--on-dark);box-shadow:0 18px 40px -12px #000a}
+.float small{display:block;font-family:var(--mono);font-size:11px;color:var(--on-dark-3)}
+.float .ok{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);background:#63d9c61f;border-radius:5px;padding:2px 7px}
+.float.f1{left:-28px;top:34%}
+.float.f2{right:-26px;top:-22px}
+.concept-tag{position:absolute;right:16px;bottom:14px;font-family:var(--mono);font-size:11px;color:var(--on-dark-2);background:#0b1e30cc;border:1px solid #2a4b63;border-radius:6px;padding:3px 8px}
+
+/* stats */
+.stats{background:var(--white);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 24px 28px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:44px;font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--text)}
+.stat span{display:block;margin-top:10px;font-size:14px;font-weight:500;color:var(--text)}
+.stat small{display:block;font-size:13px;color:var(--text-3);margin-top:2px}
+
+/* section shells */
+.section{padding:120px 0 128px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:end;margin-bottom:56px}
+.head h2,.h2{font-size:clamp(32px,4.4vw,54px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin-top:14px}
+.head p{margin:0;color:var(--text-2);font-size:17px}
+
+/* module chain */
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative;counter-reset:m}
+.chain::before{content:"";position:absolute;left:4%;right:4%;top:calc(var(--tile) / 2);height:1px;background:repeating-linear-gradient(90deg,var(--accent-ink) 0 6px,transparent 6px 12px);opacity:.45}
+.chain{--tile:150px}
+.node{position:relative;padding:0 14px;text-align:left}
+.node .tile{position:relative;height:var(--tile);border-radius:var(--r-md);overflow:hidden;background:var(--ink);box-shadow:0 1px 0 #ffffff14 inset,0 18px 36px -22px #0b1e3099;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.node .tile img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform .6s var(--ease)}
+.node:hover .tile{transform:translateY(-4px);box-shadow:0 1px 0 #ffffff14 inset,0 26px 44px -22px #0b1e30b0}
+.node:hover .tile img{transform:scale(1.1)}
+.node .num{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:11px;color:var(--on-dark);background:#0b1e30b3;border-radius:5px;padding:2px 7px}
+.node h3{font-size:17px;font-weight:600;letter-spacing:-.02em;margin-top:16px}
+.node p{margin:4px 0 0;font-size:14.5px;color:var(--text-2);line-height:1.5}
+.node .io{display:block;margin-top:10px;font-family:var(--mono);font-size:11.5px;color:var(--text-3)}
+
+/* modes */
+.modes{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.modes-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:72px;align-items:start}
+.modes-intro{position:sticky;top:110px}
+.modes-intro p{color:var(--text-2);margin:18px 0 0;max-width:44ch}
+.modes-intro .fine{font-size:13px;color:var(--text-3);margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.mode-list{list-style:none;margin:0;padding:0}
+.mode{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:start;padding:30px 0;border-top:1px solid var(--line)}
+.mode:last-child{border-bottom:1px solid var(--line)}
+.mode .n{font-family:var(--mono);font-size:13px;color:var(--text-3);padding-top:6px}
+.mode h3{font-size:24px;letter-spacing:-.03em;font-weight:600}
+.mode p{margin:8px 0 0;color:var(--text-2);max-width:48ch}
+.meter{display:flex;gap:4px;padding-top:12px}
+.meter i{width:18px;height:6px;border-radius:2px;background:var(--paper-2)}
+.meter i.on{background:var(--accent-ink)}
+.mode .out{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:3px 9px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:80px;align-items:center}
+.photo{position:relative}
+.photo img{border-radius:var(--r-lg);width:100%;height:auto;aspect-ratio:4/3.3;object-fit:cover;filter:saturate(.92)}
+.photo figcaption{font-size:12px;color:var(--text-3);margin-top:10px}
+.badge{position:absolute;right:-28px;bottom:42px;background:var(--white);border-radius:var(--r-md);padding:16px 18px;box-shadow:0 24px 50px -20px #0b1e3066,0 0 0 1px var(--line);min-width:210px}
+.badge .label{display:block;margin-bottom:6px}
+.badge b{font-size:15px;font-weight:600}
+.badge small{display:block;color:var(--text-3);font-size:12.5px}
+.about-copy p.lede{font-size:18px;color:var(--text-2);margin:22px 0 0;max-width:48ch}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:1px solid var(--line)}
+.cred{padding:18px 16px 0 0}
+.cred b{display:block;font-size:28px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cred span{font-size:13px;color:var(--text-3)}
+.todo{background:#fff3da;box-shadow:inset 0 0 0 1px #e0a24599;border-radius:4px;padding:0 5px;color:#7a4c00;font-size:.92em}
+.cred .todo{font-family:var(--mono)}
+
+/* apply + footer: one dark closing block */
+.closing{background:var(--ink);color:var(--on-dark);position:relative;overflow:hidden}
+.closing::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 85% 0%,#1d465d 0%,transparent 70%);pointer-events:none}
+.closing .wrap{position:relative}
+.apply{padding:120px 0 96px}
+.apply-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:80px;align-items:start}
+.apply-grid .h2{color:#fff}
+.apply-grid > div > p:not(.fine-d){color:var(--on-dark-2);font-size:17.5px;max-width:46ch;margin:20px 0 0}
+.timeline{list-style:none;margin:40px 0 0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:var(--line-d)}
+.timeline li{position:relative;padding:0 0 24px 44px;color:var(--on-dark-2);font-size:15px}
+.timeline li::before{content:"";position:absolute;left:5px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:1.5px solid var(--accent)}
+.timeline li:first-child::before{background:var(--accent)}
+.timeline b{display:block;color:var(--on-dark);font-weight:600;font-size:15.5px}
+.timeline .t{font-family:var(--mono);font-size:11.5px;color:var(--on-dark-3);margin-left:6px;font-weight:400}
+.fine-d{font-size:13px;color:var(--on-dark-3);margin-top:6px}
+
+.form{background:var(--white);color:var(--text);border-radius:var(--r-lg);padding:34px;box-shadow:0 40px 90px -30px #000c,0 0 0 1px #ffffff14}
+.form-head{display:flex;flex-direction:column;gap:6px}
+.form h3{font-size:24px;letter-spacing:-.03em;font-weight:700}
+.form-head span{font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;margin-top:26px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.wide{grid-column:1/-1}
+.field label{font-size:13.5px;font-weight:500;color:var(--text)}
+.field input,.field select{font:inherit;font-size:15px;padding:12px 13px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--text);min-width:0;transition:border-color .2s,box-shadow .2s,background-color .2s;appearance:none;-webkit-appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2341596c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px}
+.field input:hover,.field select:hover{border-color:#b7c8d1}
+.field input:focus,.field select:focus{outline:none;background:var(--white);border-color:var(--accent-ink);box-shadow:0 0 0 4px #0a6e5f1f}
+.field .err{display:none;font-size:12.5px;color:#b3261e}
+.field.invalid input,.field.invalid select{border-color:#d4544b;background:#fff7f6}
+.field.invalid .err{display:block}
+.checks{margin-top:22px;display:grid;gap:12px}
+.check{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;font-size:14px;color:var(--text-2);cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;margin:2px 0 0;width:20px;height:20px;border:1.5px solid #b7c8d1;border-radius:6px;background:var(--white);display:grid;place-items:center;cursor:pointer;transition:background-color .15s,border-color .15s}
+.check input:checked{background:var(--accent-ink);border-color:var(--accent-ink)}
+.check input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check.invalid input{border-color:#d4544b}
+.privacy{font-size:12.5px;color:var(--text-3);line-height:1.6;margin:20px 0 24px}
+.privacy a{color:var(--text-2)}
+.submit{width:100%;justify-content:center;padding:16px 20px;font-size:15.5px}
+.submit[disabled]{opacity:.7;cursor:progress}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid #0b1e3040;border-top-color:var(--ink);animation:spin .7s linear infinite;display:none}
+.submit[disabled] .spinner{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hp{position:absolute;left:-9999px}
+.success{display:none;text-align:left}
+.success .tick{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:18px}
+.success .tick::after{content:"";width:9px;height:17px;border:solid var(--accent-ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.success p{color:var(--text-2);margin:10px 0 0}
+.success .demo{margin-top:18px;font-size:12.5px;color:var(--text-3);font-family:var(--mono)}
+.form.done form{display:none}.form.done .success{display:block}
+
+footer{border-top:1px solid #ffffff12;padding:40px 0 48px;font-size:14px;color:var(--on-dark-3)}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+.foot h4{margin:0 0 10px;color:var(--on-dark);font-size:13px;font-weight:600}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot a{text-decoration:none;color:var(--on-dark-2);transition:color .2s}
+.foot a:hover{color:#fff}
+.foot .brand{color:var(--on-dark);margin-bottom:10px}
+.foot .todo{background:#3a2e14;box-shadow:inset 0 0 0 1px #e0a24566;color:#f1cf8f}
+.credits{margin-top:36px;padding-top:20px;border-top:1px solid #ffffff12;font-size:12px;color:var(--on-dark-3);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.credits a{color:var(--on-dark-2)}
+
+@media (max-width:359px){.brand-mark{display:none}.langs a{padding:4px 6px}.nav .btn-sm{padding:9px 11px;font-size:13px}}
+/* mobile sticky CTA */
+.mcta{display:none}
+@media (max-width:640px){
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:space-between;align-items:center;gap:12px;background:var(--ink-2);color:var(--on-dark);border:1px solid #33607c;border-radius:14px;padding:10px 10px 10px 16px;box-shadow:0 18px 40px -10px #000c;font-size:13.5px;transform:translateY(130%);transition:transform .35s var(--ease)}
+  .mcta.show{transform:none}
+  .mcta small{display:block;font-family:var(--mono);font-size:11px;color:var(--on-dark-3)}
+}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+/* responsive */
+@media (max-width:1040px){
+  .nav-links{display:none}
+  .hero-top,.hero-sub{grid-template-columns:1fr;gap:26px}
+  .float.f1{left:10px}.float.f2{right:10px}
+  .head{grid-template-columns:1fr;gap:16px}
+  .chain{grid-template-columns:1fr;gap:0;--tile:120px}
+  .chain::before{left:calc(32px + 59px);right:auto;top:20px;bottom:20px;width:1px;height:auto;background:repeating-linear-gradient(180deg,var(--accent-ink) 0 6px,transparent 6px 12px)}
+  .node{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;padding:0 0 18px}
+  .node h3{margin-top:0}
+  .modes-grid,.about-grid,.apply-grid{grid-template-columns:1fr;gap:48px}
+  .modes-intro{position:static}
+  .badge{right:16px}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .section{padding:84px 0 88px}
+  .apply{padding:84px 0 64px}
+  .hero{padding-top:56px}
+  .hero-meta{flex-direction:column;gap:8px}
+  .shot{margin-top:44px}
+  .float{display:none}
+  .frame{padding:6px 6px 0}.frame-bar{padding:2px 4px 6px}.frame-bar .url{display:none}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stat{padding:22px 14px 20px}
+  .stat:nth-child(odd){border-left:0;padding-left:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .stat b{font-size:30px}
+  .node{grid-template-columns:112px 1fr;gap:16px}
+  .chain{--tile:92px}
+  .chain::before{left:calc(18px + 56px)}
+  .node p{font-size:14px}.node .io{display:none}
+  .mode{grid-template-columns:44px 1fr;gap:12px}
+  .mode .meter{grid-column:2;padding-top:0}
+  .badge{position:static;margin-top:-34px;margin-left:16px;margin-right:16px;position:relative}
+  .creds{grid-template-columns:1fr 1fr 1fr}
+  .cred b{font-size:20px}
+  .form{padding:24px 20px}
+  .fields{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .nav-right .login{display:none}
+  .hide-sm{display:none}
+  .nav .wrap{gap:12px}.nav-right{gap:8px}.brand{font-size:17px}
+  .pill{font-size:12px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="mockbar">Maqueta de diseño, no es el sitio real. El formulario es solo una demostración. <a href="https://droconsult.com/dr-o-apps/?lang=es">Página real ↗</a> · <a href="index.html">English</a></div>
+
+<header class="nav">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Inicio de Dr.O Apps"><span class="brand-mark" aria-hidden="true"></span>Dr.O <span>Apps™</span></a>
+  <nav class="nav-links" aria-label="Secciones">
+   <a href="#modules">Módulos</a>
+   <a href="#modes">Cómo aprendes</a>
+   <a href="#about">Quién lo hace</a>
+  </nav>
+  <div class="nav-right">
+   <span class="langs" role="group" aria-label="Idioma"><a href="index.html" hreflang="en" lang="en">EN</a><a aria-current="true" href="es.html" hreflang="es">ES</a></span>
+   <a class="login" href="https://droconsult.com/?page_id=993">Iniciar sesión</a>
+   <a class="btn btn-primary btn-sm" href="#apply">Postúlate<span class="hide-sm"> gratis</span></a>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero on-dark" id="top">
+ <div class="wrap">
+  <div class="pill reveal"><span class="dot"></span><b>App 001</b> INTRO a la Mecatrónica<span class="hide-sm"> · piloto fundador</span></div>
+  <h1 class="reveal d1">No solo aprendas sobre ingeniería. <em>Aprende a hacer ingeniería.</em></h1>
+  <div class="hero-sub">
+   <p class="reveal d2">Arma máquinas virtuales, simula su comportamiento, verifícalas contra una meta técnica y <strong>genera un reporte de diseño de ingeniería real</strong>. Para estudiantes curiosos, educadores y profesionales de la industria.</p>
+   <div class="hero-cta reveal d3">
+    <a class="btn btn-primary" href="#apply">Postúlate gratis <span class="arr" aria-hidden="true">→</span></a>
+    <a class="link" href="#modules">Mira cómo funciona</a>
+   </div>
+  </div>
+  <div class="hero-meta reveal d3"><span>20 lugares fundadores</span><span>Mayores de 18</span><span>Español · English · ambos</span><span>Piloto de 2–4 semanas</span></div>
+
+  <div class="shot reveal d4">
+   <div class="frame">
+    <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">apps.droconsult.com/intro/machines/04</span></div>
+    <img src="img/render-app-concept-es.jpg" width="1600" height="1000" alt="Concepto del constructor de máquinas: biblioteca de módulos a la izquierda, una máquina conectada con módulos de energía, controlador, sensor, actuador y engranes al centro, y un panel de simulación con verificaciones a la derecha">
+   </div>
+   <div class="float f1" aria-hidden="true"><span class="ok">CUMPLE</span><span>Abre dentro de la meta<small>3.4 s · meta &lt; 4 s</small></span></div>
+   <div class="float f2" aria-hidden="true"><span class="ok" style="color:var(--warn);background:#e0a2451f">REVISAR</span><span>Margen de par<small>1.4× · meta ≥ 1.5×</small></span></div>
+   <span class="concept-tag">Concepto · no es la app final</span>
+  </div>
+ </div>
+</section>
+
+<section class="stats" aria-label="El piloto en cifras">
+ <div class="wrap">
+  <div class="stat reveal"><b>12</b><span>Máquinas interactivas</span><small>de simples a multietapa</small></div>
+  <div class="stat reveal d1"><b>1,296</b><span>Configuraciones virtuales</span><small>combinaciones válidas de módulos</small></div>
+  <div class="stat reveal d2"><b>36</b><span>Actividades de aprendizaje</span><small>3 por máquina</small></div>
+  <div class="stat reveal d3"><b>3</b><span>Modos de aprendizaje</span><small>guiado → desafío → creativo</small></div>
+ </div>
+</section>
+
+<section class="section" id="modules">
+ <div class="wrap">
+  <div class="head">
+   <div><span class="label">La cadena de la máquina</span><h2 class="reveal">Cinco módulos. Cada máquina.</h2></div>
+   <p class="reveal d1">Todas las máquinas de la app siguen la misma cadena. Apréndela una vez y podrás leer cualquier sistema mecatrónico, desde un portón corredizo hasta una impresora 3D.</p>
+  </div>
+  <div class="chain">
+   <article class="node reveal"><div class="tile"><img src="img/render-power.jpg" alt="Fuente de poder de banco marcando 12.00 volts y 0.85 amperes" loading="lazy"><span class="num">01</span></div><div><h3>Energía</h3><p>Dimensiona voltaje y corriente para todo el sistema.</p><span class="io">sale → V, A</span></div></article>
+   <article class="node reveal d1"><div class="tile"><img src="img/render-sensor.jpg" alt="Módulo de sensor ultrasónico con dos transductores" loading="lazy"><span class="num">02</span></div><div><h3>Sensor</h3><p>Mide distancia, posición y límites.</p><span class="io">sale → señal</span></div></article>
+   <article class="node reveal d2"><div class="tile"><img src="img/render-controller.jpg" alt="Tarjeta con microcontrolador, conectores y chip" loading="lazy"><span class="num">03</span></div><div><h3>Controlador</h3><p>Convierte la señal del sensor en decisiones.</p><span class="io">sale → paso / dir</span></div></article>
+   <article class="node reveal d3"><div class="tile"><img src="img/render-actuator.jpg" alt="Motor a pasos con polea turquesa" loading="lazy"><span class="num">04</span></div><div><h3>Actuador</h3><p>Produce movimiento controlado.</p><span class="io">sale → par</span></div></article>
+   <article class="node reveal d4"><div class="tile"><img src="img/render-mechanism.jpg" alt="Engranes rectos de acero y turquesa acoplados sobre una base" loading="lazy"><span class="num">05</span></div><div><h3>Mecanismo</h3><p>Transmite fuerza, velocidad y par.</p><span class="io">sale → trabajo</span></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section modes" id="modes">
+ <div class="wrap modes-grid">
+  <div class="modes-intro">
+   <span class="label">Cómo aprendes</span>
+   <h2 class="h2 reveal">De la comprensión a la práctica de ingeniería.</h2>
+   <p class="reveal d1">Cada máquina tiene tres modos. Pasas de seguir pasos, a cumplir una meta técnica por tu cuenta, a diseñar algo nuevo.</p>
+   <p class="fine">Simulación educativa. No sustituye laboratorios físicos supervisados ni la validación de seguridad de ingeniería.</p>
+  </div>
+  <ol class="mode-list">
+   <li class="mode reveal"><span class="n">01</span><div><h3>Aprendizaje guiado</h3><p>Construye una máquina propuesta paso a paso, con cada módulo explicado al colocarlo.</p><span class="out">Empieza aquí</span></div><span class="meter" aria-label="Dificultad 1 de 3"><i class="on"></i><i></i><i></i></span></li>
+   <li class="mode reveal d1"><span class="n">02</span><div><h3>Desafío de ingeniería</h3><p>Recibe una meta técnica, elige tú los módulos, ejecuta la simulación y verifica que el resultado cumpla.</p><span class="out">Ponte a prueba</span></div><span class="meter" aria-label="Dificultad 2 de 3"><i class="on"></i><i class="on"></i><i></i></span></li>
+   <li class="mode reveal d2"><span class="n">03</span><div><h3>Diseño creativo</h3><p>Explora cualquier configuración compatible y documenta tu diseño en un reporte de ingeniería generado.</p><span class="out">Reporte de diseño</span></div><span class="meter" aria-label="Dificultad 3 de 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="wrap about-grid">
+  <figure class="photo reveal" style="margin:0">
+   <img src="img/stock-workshop.jpg" alt="Ingenieros con lentes de seguridad armando un robot juntos en un banco de taller" loading="lazy" width="1400" height="933">
+   <div class="badge"><span class="label">Piloto fundador</span><b>Revisado personalmente por el Dr.O</b><small>Cada solicitud, cada generación</small></div>
+   <figcaption>Foto de stock: Mikhail Nilov / Pexels. Reemplazar con una foto del Dr.O enseñando.</figcaption>
+  </figure>
+  <div class="about-copy">
+   <span class="label">Quién está detrás</span>
+   <h2 class="h2 reveal">Creado por el Dr.O, un ingeniero que enseña.</h2>
+   <p class="lede reveal d1"><span class="todo">[2–3 frases: formación del Dr.O, años en la industria, qué ha construido y por qué creó esta app.]</span></p>
+   <div class="creds reveal d2">
+    <div class="cred"><b><span class="todo">[#]</span></b><span>Estudiantes en Udemy</span></div>
+    <div class="cred"><b><span class="todo">[4.x]</span></b><span>Calificación del curso</span></div>
+    <div class="cred"><b><span class="todo">[#]</span></b><span>Años en ingeniería</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<div class="mcta" aria-hidden="true" id="mcta"><span><b>Piloto fundador gratuito</b><small>20 lugares · mayores de 18</small></span><a class="btn btn-primary btn-sm" href="#apply" tabindex="-1">Postúlate</a></div>
+
+<div class="closing on-dark">
+ <section class="apply" id="apply" aria-labelledby="apply-h">
+  <div class="wrap apply-grid">
+   <div>
+    <span class="label">Piloto fundador · gratis</span>
+    <h2 class="h2" id="apply-h">Sé uno de los primeros 20.</h2>
+    <p>Un piloto gratuito de 2–4 semanas. Completa actividades seleccionadas y evaluaciones breves, y da comentarios que darán forma a la app. No necesitas experiencia previa en ingeniería.</p>
+    <ol class="timeline">
+     <li><b>Postúlate <span class="t">~1 min</span></b>Cuéntanos tu perfil e idioma.</li>
+     <li><b>El Dr.O revisa</b>Cada solicitud se lee personalmente.</li>
+     <li><b>Recibe tu acceso</b>Si te seleccionan, creas tu propia contraseña.</li>
+     <li><b>Aprende y opina <span class="t">2–4 semanas</span></b>Avanza por las máquinas a tu ritmo.</li>
+    </ol>
+    <p class="fine-d">Postularte no crea una cuenta ni garantiza un lugar.</p>
+   </div>
+
+   <div class="form" id="formCard">
+    <form id="pilot" novalidate>
+     <div class="form-head"><h3>Solicita tu lugar fundador</h3><span>Todos los campos son obligatorios</span></div>
+     <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+     <div class="fields">
+      <div class="field wide"><label for="rfname">¿Cómo te llamamos?</label><input id="rfname" name="applicant_name" required maxlength="120" minlength="2" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name">Escribe al menos 2 caracteres.</span></div>
+      <div class="field wide"><label for="rfemail">Correo electrónico</label><input id="rfemail" name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email">Escribe un correo válido, como nombre@ejemplo.com.</span></div>
+      <div class="field"><label for="rflang">Idioma de aprendizaje</label><select id="rflang" name="language" required aria-describedby="e-lang"><option value="">Elige…</option><option value="es" selected>Español</option><option value="en">English</option><option value="bilingual">Español + English</option></select><span class="err" id="e-lang">Elige un idioma.</span></div>
+      <div class="field"><label for="rfprofile">Tu perfil</label><select id="rfprofile" name="profile" required aria-describedby="e-prof"><option value="">Elige…</option><option value="student">Estudiante</option><option value="educator">Educador(a)</option><option value="industry">Técnico(a) / industria</option><option value="enthusiast">Entusiasta de la tecnología</option><option value="other">Otro</option></select><span class="err" id="e-prof">Elige tu perfil.</span></div>
+      <div class="field wide"><label for="rfsource">¿Cómo nos conociste?</label><select id="rfsource" name="source" required aria-describedby="e-src"><option value="">Elige…</option><option value="youtube">YouTube</option><option value="mailchimp">Boletín por correo</option><option value="udemy-es">Udemy (español)</option><option value="udemy-en">Udemy (inglés)</option><option value="other">Otro</option></select><span class="err" id="e-src">Elige una opción.</span></div>
+     </div>
+     <div class="checks">
+      <label class="check"><input type="checkbox" name="adult" value="yes" required><span>Tengo 18 años o más.</span></label>
+      <label class="check"><input type="checkbox" name="consent" value="yes" required><span>Acepto que DrOConsult use estos datos para revisar mi solicitud y contactarme sobre este piloto.</span></label>
+     </div>
+     <p class="privacy">Guardamos tus datos solo para coordinar el piloto: no se publican ni se agregan a listas de marketing. Prevemos eliminar las solicitudes innecesarias dentro de 90 días tras terminar el piloto. Para retirar tu solicitud o pedir que se borre, <a href="#contact">contáctanos</a>. Los registros del servidor y los respaldos pueden tener plazos distintos.</p>
+     <button class="btn btn-primary submit" type="submit"><span class="spinner" aria-hidden="true"></span><span class="lbl">Enviar solicitud</span></button>
+    </form>
+    <div class="success" role="status" aria-live="polite">
+     <div class="tick" aria-hidden="true"></div>
+     <h3>Solicitud recibida.</h3>
+     <p>El Dr.O revisa cada solicitud personalmente. Si te seleccionan, recibirás un correo con un enlace para crear tu contraseña.</p>
+     <p class="demo">Solo demostración: no se envió nada.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <footer id="contact">
+  <div class="wrap">
+   <div class="foot">
+    <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Dr.O <span>Apps™</span></a><p style="margin:0;max-width:30ch">Educación en ingeniería aplicada de DrOConsult.</p></div>
+    <div><h4>La línea de apps</h4><ul><li>INTRO · fundamentos (piloto)</li><li>PLUS · <span class="todo">[una línea]</span></li><li>PRO · <span class="todo">[una línea]</span></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="mailto:hello@example.com"><span class="todo">[correo de contacto]</span></a></li><li><a href="https://droconsult.com/">DrOConsult.com</a></li><li><a href="https://droconsult.com/?page_id=993">Acceso de miembros</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#"><span class="todo">[Aviso de privacidad]</span></a></li><li><a href="#"><span class="todo">[Términos]</span></a></li></ul></div>
+   </div>
+   <div class="credits"><span>© 2026 DrOConsult. Dr.O Apps es una marca de DrOConsult.</span><span>Renders y concepto de la app hechos para esta maqueta. Foto: <a href="https://www.pexels.com/photo/people-in-a-workshop-9242832/">Mikhail Nilov / Pexels</a>.</span></div>
+  </div>
+ </footer>
+</div>
+
+<script>
+// reveal on scroll
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+// active section in nav
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var links={};document.querySelectorAll('.nav-links a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var a=links[e.target.id];if(!a)return;if(e.isIntersecting){Object.values(links).forEach(function(l){l.classList.remove('active')});a.classList.add('active');}})},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
+// mobile sticky CTA: show after hero, hide near the form
+(function(){
+  var bar=document.getElementById('mcta');if(!bar||!('IntersectionObserver' in window))return;
+  var heroOut=false,applyIn=false;
+  function upd(){bar.classList.toggle('show',heroOut&&!applyIn);}
+  new IntersectionObserver(function(es){heroOut=!es[0].isIntersecting;upd();}).observe(document.querySelector('.hero-cta'));
+  new IntersectionObserver(function(es){applyIn=es[0].isIntersecting;upd();},{rootMargin:'0px 0px -10% 0px'}).observe(document.getElementById('apply'));
+})();
+// form: inline validation + demo success
+(function(){
+  var f=document.getElementById('pilot'),card=document.getElementById('formCard');
+  function check(el){
+    var wrap=el.closest('.field')||el.closest('.check'); if(!wrap) return true;
+    var ok=el.checkValidity(); wrap.classList.toggle('invalid',!ok);
+    el.setAttribute('aria-invalid',ok?'false':'true'); return ok;
+  }
+  f.querySelectorAll('input,select').forEach(function(el){
+    el.addEventListener('blur',function(){ if(el.value) check(el); });
+    el.addEventListener('input',function(){ var w=el.closest('.invalid'); if(w) check(el); });
+    el.addEventListener('change',function(){ var w=el.closest('.invalid'); if(w) check(el); });
+  });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var first=null;
+    f.querySelectorAll('[required]').forEach(function(el){ if(!check(el)&&!first) first=el; });
+    if(first){ first.focus(); return; }
+    var b=f.querySelector('.submit'); b.disabled=true; b.querySelector('.lbl').textContent='Enviando…';
+    setTimeout(function(){ card.classList.add('done'); card.querySelector('.success h3').setAttribute('tabindex','-1'); card.querySelector('.success h3').focus(); },700);
+  });
+})();
+</script>
+</body>
+</html>

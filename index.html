@@ -15,6 +15,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1e30">
+<link rel="alternate" hreflang="en" href="https://yotycodes.github.io/dro-apps-mockup/">
+<link rel="alternate" hreflang="es" href="https://yotycodes.github.io/dro-apps-mockup/es.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1e30'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%2363d9c6' stroke-width='7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,13 +63,18 @@ p{text-wrap:pretty}
 .nav-links{display:flex;gap:22px;font-size:14px;color:var(--on-dark-2)}
 .nav-links a{text-decoration:none;transition:color .2s}
 .nav-links a:hover{color:#fff}
+.nav-links a{position:relative}
+.nav-links a.active{color:#fff}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:2px;background:var(--accent);border-radius:2px}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:14px}
-.nav-right .lang{color:var(--on-dark-2);text-decoration:none}
-.nav-right .lang:hover{color:#fff}
+.langs{display:inline-flex;border:1px solid #ffffff1f;border-radius:8px;padding:2px;font-family:var(--mono);font-size:12px}
+.langs a{padding:4px 8px;border-radius:6px;text-decoration:none;color:var(--on-dark-3);transition:color .2s,background-color .2s}
+.langs a:hover{color:#fff}
+.langs a[aria-current]{background:#ffffff14;color:#fff}
 .nav-right .login{color:var(--on-dark-2);text-decoration:none}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--sans);letter-spacing:-.01em;padding:14px 20px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;transition:transform .18s var(--ease),background-color .2s,box-shadow .2s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--sans);letter-spacing:-.01em;padding:14px 20px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;transition:transform .18s var(--ease),background-color .2s,box-shadow .2s}
 .btn:active{transform:translateY(1px) scale(.985)}
 .btn-primary{background:var(--accent);color:var(--ink);box-shadow:0 1px 0 #ffffff55 inset,0 10px 24px -10px #63d9c680}
 .btn-primary:hover{background:#7be3d2;box-shadow:0 1px 0 #ffffff55 inset,0 14px 30px -10px #63d9c6a0}
@@ -92,6 +99,8 @@ p{text-wrap:pretty}
 .pill b{color:var(--on-dark);font-weight:600}
 .hero h1{font-size:clamp(44px,7.2vw,92px);line-height:.98;letter-spacing:-.055em;font-weight:700;margin:22px 0 0;max-width:13ch}
 .hero h1 em{font-style:normal;color:var(--accent)}
+:lang(es) .hero h1{font-size:clamp(40px,6.3vw,82px);max-width:15ch}
+:lang(es) .head h2,:lang(es) .h2{font-size:clamp(30px,4vw,50px)}
 .hero-sub{display:grid;grid-template-columns:minmax(0,560px) auto;gap:48px;align-items:end;margin-top:30px}
 .hero-sub p{margin:0;font-size:18.5px;line-height:1.55;color:var(--on-dark-2);max-width:56ch}
 .hero-sub p strong{color:var(--on-dark);font-weight:600}
@@ -194,7 +203,7 @@ p{text-wrap:pretty}
 .fine-d{font-size:13px;color:var(--on-dark-3);margin-top:6px}
 
 .form{background:var(--white);color:var(--text);border-radius:var(--r-lg);padding:34px;box-shadow:0 40px 90px -30px #000c,0 0 0 1px #ffffff14}
-.form-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.form-head{display:flex;flex-direction:column;gap:6px}
 .form h3{font-size:24px;letter-spacing:-.03em;font-weight:700}
 .form-head span{font-family:var(--mono);font-size:12px;color:var(--text-3)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;margin-top:26px}
@@ -239,6 +248,15 @@ footer{border-top:1px solid #ffffff12;padding:40px 0 48px;font-size:14px;color:v
 .foot .todo{background:#3a2e14;box-shadow:inset 0 0 0 1px #e0a24566;color:#f1cf8f}
 .credits{margin-top:36px;padding-top:20px;border-top:1px solid #ffffff12;font-size:12px;color:var(--on-dark-3);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .credits a{color:var(--on-dark-2)}
+
+@media (max-width:359px){.brand-mark{display:none}.langs a{padding:4px 6px}.nav .btn-sm{padding:9px 11px;font-size:13px}}
+/* mobile sticky CTA */
+.mcta{display:none}
+@media (max-width:640px){
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:space-between;align-items:center;gap:12px;background:var(--ink-2);color:var(--on-dark);border:1px solid #33607c;border-radius:14px;padding:10px 10px 10px 16px;box-shadow:0 18px 40px -10px #000c;font-size:13.5px;transform:translateY(130%);transition:transform .35s var(--ease)}
+  .mcta.show{transform:none}
+  .mcta small{display:block;font-family:var(--mono);font-size:11px;color:var(--on-dark-3)}
+}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
@@ -293,6 +311,7 @@ footer{border-top:1px solid #ffffff12;padding:40px 0 48px;font-size:14px;color:v
   .foot{grid-template-columns:1fr}
   .nav-right .login{display:none}
   .hide-sm{display:none}
+  .nav .wrap{gap:12px}.nav-right{gap:8px}.brand{font-size:17px}
   .pill{font-size:12px}
 }
 </style>
@@ -310,7 +329,7 @@ footer{border-top:1px solid #ffffff12;padding:40px 0 48px;font-size:14px;color:v
    <a href="#about">About</a>
   </nav>
   <div class="nav-right">
-   <a class="lang" href="https://droconsult.com/dr-o-apps/?lang=es" hreflang="es" lang="es">ES</a>
+   <span class="langs" role="group" aria-label="Language"><a aria-current="true" href="index.html" hreflang="en">EN</a><a href="es.html" hreflang="es" lang="es">ES</a></span>
    <a class="login" href="https://droconsult.com/?page_id=993">Log in</a>
    <a class="btn btn-primary btn-sm" href="#apply">Apply free</a>
   </div>
@@ -405,6 +424,8 @@ footer{border-top:1px solid #ffffff12;padding:40px 0 48px;font-size:14px;color:v
 </section>
 </main>
 
+<div class="mcta" aria-hidden="true" id="mcta"><span><b>Free founding pilot</b><small>20 spots · adults 18+</small></span><a class="btn btn-primary btn-sm" href="#apply" tabindex="-1">Apply free</a></div>
+
 <div class="closing on-dark">
  <section class="apply" id="apply" aria-labelledby="apply-h">
   <div class="wrap apply-grid">
@@ -469,6 +490,21 @@ footer{border-top:1px solid #ffffff12;padding:40px 0 48px;font-size:14px;color:v
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e)});
+})();
+// active section in nav
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var links={};document.querySelectorAll('.nav-links a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var a=links[e.target.id];if(!a)return;if(e.isIntersecting){Object.values(links).forEach(function(l){l.classList.remove('active')});a.classList.add('active');}})},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
+// mobile sticky CTA: show after hero, hide near the form
+(function(){
+  var bar=document.getElementById('mcta');if(!bar||!('IntersectionObserver' in window))return;
+  var heroOut=false,applyIn=false;
+  function upd(){bar.classList.toggle('show',heroOut&&!applyIn);}
+  new IntersectionObserver(function(es){heroOut=!es[0].isIntersecting;upd();}).observe(document.querySelector('.hero-cta'));
+  new IntersectionObserver(function(es){applyIn=es[0].isIntersecting;upd();},{rootMargin:'0px 0px -10% 0px'}).observe(document.getElementById('apply'));
 })();
 // form: inline validation + demo success
 (function(){
