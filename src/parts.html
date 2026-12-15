@@ -1,0 +1,250 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 70% 15%,#24566d 0%,#163a51 38%,#0c2237 80%)}
+body.light{background:radial-gradient(ellipse at 70% 10%,#ffffff 0%,#eef4f6 45%,#d9e5ea 100%)}
+canvas{display:block}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const q = new URLSearchParams(location.search);
+const PART = q.get('part') || 'power';
+if (q.get('bg') === 'light') document.body.classList.add('light');
+const W = innerWidth, H = innerHeight;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+
+// Lights: warm key, teal rim, soft fill
+const key = new THREE.DirectionalLight(0xfff4e6, 2.4);
+key.position.set(4, 7, 5); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 8; key.shadow.bias = -0.0004;
+Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 25 });
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x66e0cc, 2.2); rim.position.set(-5, 3, -5); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xcfe9ff, 0x0c2237, 0.5));
+
+// Shadow catcher
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: q.get('bg') === 'light' ? 0.22 : 0.55 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+// ---------- materials ----------
+const M = {
+  steel: new THREE.MeshStandardMaterial({ color: 0x9aa5ac, metalness: 1, roughness: 0.24, envMapIntensity: 0.9 }),
+  darkSteel: new THREE.MeshStandardMaterial({ color: 0x5d6870, metalness: 1, roughness: 0.35 }),
+  alu: new THREE.MeshStandardMaterial({ color: 0xb3bdc3, metalness: 0.95, roughness: 0.38, envMapIntensity: 0.85 }),
+  body: new THREE.MeshStandardMaterial({ color: 0x1b2a36, metalness: 0.2, roughness: 0.55 }),
+  black: new THREE.MeshStandardMaterial({ color: 0x15191d, metalness: 0.1, roughness: 0.6 }),
+  plastic: new THREE.MeshStandardMaterial({ color: 0x23313d, metalness: 0, roughness: 0.45 }),
+  pcb: new THREE.MeshStandardMaterial({ color: 0x0b6b5c, metalness: 0.1, roughness: 0.42 }),
+  pcbDark: new THREE.MeshStandardMaterial({ color: 0x0a4f45, metalness: 0.1, roughness: 0.5 }),
+  gold: new THREE.MeshStandardMaterial({ color: 0xe3b65b, metalness: 1, roughness: 0.3 }),
+  teal: new THREE.MeshStandardMaterial({ color: 0x3cc9b3, metalness: 0.3, roughness: 0.35 }),
+  tealAnod: new THREE.MeshStandardMaterial({ color: 0x1f9e8c, metalness: 0.8, roughness: 0.3 }),
+  red: new THREE.MeshStandardMaterial({ color: 0xc8342b, metalness: 0.1, roughness: 0.35 }),
+  mesh: new THREE.MeshStandardMaterial({ color: 0x2a2f33, metalness: 0.6, roughness: 0.7 }),
+  amber: new THREE.MeshStandardMaterial({ color: 0xe8a745, emissive: 0xe8a745, emissiveIntensity: 1.6 }),
+  ledTeal: new THREE.MeshStandardMaterial({ color: 0x66e0cc, emissive: 0x66e0cc, emissiveIntensity: 2 }),
+};
+const add = (geo, mat, x = 0, y = 0, z = 0, parent) => {
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z);
+  m.castShadow = true; m.receiveShadow = true; (parent || scene).add(m); return m;
+};
+const rbox = (w, h, d, r = 0.03) => new RoundedBoxGeometry(w, h, d, 4, r);
+const cyl = (r, h, seg = 48) => new THREE.CylinderGeometry(r, r, h, seg);
+
+function displayTex(text, color = '#66e0cc', w = 512, h = 160) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.fillStyle = '#05100f'; g.fillRect(0, 0, w, h);
+  g.font = `700 ${h * 0.72}px "SF Mono", Menlo, monospace`; g.textAlign = 'right'; g.textBaseline = 'middle';
+  g.shadowColor = color; g.shadowBlur = 18; g.fillStyle = color; g.fillText(text, w - 24, h / 2 + 4);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function labelTex(text, w = 512, h = 128, color = '#dfeeea', size = 0.5, bg = null) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); if (bg) { g.fillStyle = bg; g.fillRect(0, 0, w, h); }
+  g.font = `600 ${h * size}px system-ui, -apple-system, sans-serif`; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, w / 2, h / 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const plane = (w, h, tex, emissive = false) => new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+  emissive ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }) : new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.6 }));
+
+// ---------- parts ----------
+function power(root) {
+  add(rbox(2.4, 1.3, 1.6, 0.08), M.body, 0, 0.65, 0, root);
+  const face = add(rbox(2.3, 1.2, 0.06, 0.02), M.plastic, 0, 0.65, 0.81, root);
+  const d1 = plane(0.9, 0.3, displayTex('12.00')); d1.position.set(-0.52, 0.92, 0.845); root.add(d1);
+  const d2 = plane(0.9, 0.3, displayTex('0.85', '#e8a745')); d2.position.set(0.52, 0.92, 0.845); root.add(d2);
+  const l1 = plane(0.9, 0.12, labelTex('VOLTAGE  V', 512, 96, '#8fb3c4', 0.55)); l1.position.set(-0.52, 1.13, 0.846); root.add(l1);
+  const l2 = plane(0.9, 0.12, labelTex('CURRENT  A', 512, 96, '#8fb3c4', 0.55)); l2.position.set(0.52, 1.13, 0.846); root.add(l2);
+  for (const x of [-0.75, -0.3, 0.3, 0.75]) {
+    const k = add(cyl(0.12, 0.12), M.black, x, 0.5, 0.9, root); k.rotation.x = Math.PI / 2;
+    const cap = add(cyl(0.07, 0.02), M.alu, x, 0.5, 0.965, root); cap.rotation.x = Math.PI / 2;
+    const tick = add(new THREE.BoxGeometry(0.015, 0.07, 0.01), M.ledTeal, x, 0.56, 0.975, root);
+  }
+  const jacks = [[-0.2, M.red], [0.2, M.black], [0.6, M.teal]];
+  for (const [x, m] of jacks) { const j = add(cyl(0.065, 0.12), m, x + 0.35 - 0.35, 0.22, 0.88, root); j.rotation.x = Math.PI / 2; }
+  add(new THREE.SphereGeometry(0.03, 16, 16), M.ledTeal, -0.95, 0.22, 0.85, root);
+  // feet + vents
+  for (const x of [-1, 1]) for (const z of [-0.6, 0.6]) add(cyl(0.08, 0.05), M.black, x, 0.02, z, root);
+  for (let i = 0; i < 7; i++) add(new THREE.BoxGeometry(0.03, 0.02, 1.1), M.black, -0.6 + i * 0.2, 1.305, -0.1, root);
+  return { cam: [3.3, 2.4, 4.6], look: [0, 0.6, 0] };
+}
+
+function sensor(root) {
+  root.rotation.x = -0.0;
+  const board = add(rbox(2.2, 0.08, 1.05, 0.02), M.pcb, 0, 0.25, 0, root);
+  // stand it up: tilt whole root so transducers face camera
+  for (const x of [-0.6, 0.6]) {
+    const t = add(cyl(0.38, 0.62, 64), M.steel, x, 0.6, 0, root);
+    const ring = add(new THREE.TorusGeometry(0.36, 0.02, 12, 64), M.alu, x, 0.91, 0, root); ring.rotation.x = Math.PI / 2;
+    add(cyl(0.34, 0.02, 64), M.mesh, x, 0.915, 0, root);
+  }
+  add(rbox(0.36, 0.14, 0.22, 0.02), M.black, 0, 0.36, 0.25, root); // crystal/osc
+  const lab = plane(1.0, 0.18, labelTex('ULTRASONIC  T  ·  R', 768, 110, '#d8f3ec', 0.55));
+  lab.rotation.x = -Math.PI / 2; lab.position.set(0, 0.296, 0.42); root.add(lab);
+  for (let i = 0; i < 4; i++) {
+    const x = -0.225 + i * 0.15;
+    add(new THREE.BoxGeometry(0.1, 0.1, 0.1), M.black, x, 0.18, -0.45, root);
+    add(new THREE.BoxGeometry(0.03, 0.03, 0.5), M.gold, x, 0.18, -0.7, root);
+  }
+  root.rotation.x = 0.0;
+  return { cam: [2.2, 2.9, 3.6], look: [0, 0.45, 0] };
+}
+
+function controller(root) {
+  add(rbox(2.6, 0.08, 1.9, 0.04), M.pcb, 0, 0.12, 0, root);
+  // traces
+  for (let i = 0; i < 14; i++) add(new THREE.BoxGeometry(0.008, 0.004, 0.9 + (i % 3) * 0.2), M.pcbDark, -0.9 + i * 0.12, 0.162, 0.1, root);
+  const usb = add(rbox(0.55, 0.42, 0.62, 0.02), M.alu, -1.05, 0.37, 0.45, root);
+  const jack = add(rbox(0.5, 0.42, 0.5, 0.04), M.black, -1.1, 0.37, -0.45, root);
+  // MCU chip (DIP)
+  add(rbox(1.15, 0.14, 0.34, 0.02), M.black, 0.35, 0.3, -0.15, root);
+  const chipLabel = plane(0.7, 0.1, labelTex('MCU  •  8-bit', 512, 80, '#9aa6ae', 0.6)); chipLabel.rotation.x = -Math.PI / 2; chipLabel.position.set(0.35, 0.372, -0.15); root.add(chipLabel);
+  for (let i = 0; i < 12; i++) for (const z of [-0.36, 0.06]) add(new THREE.BoxGeometry(0.04, 0.1, 0.06), M.alu, -0.17 + i * 0.094, 0.22, z, root);
+  // header rows
+  for (const z of [0.85, -0.85]) {
+    add(new THREE.BoxGeometry(1.8, 0.22, 0.12), M.black, 0.3, 0.27, z, root);
+    for (let i = 0; i < 16; i++) add(new THREE.BoxGeometry(0.04, 0.02, 0.04), M.gold, -0.55 + i * 0.113, 0.385, z, root);
+  }
+  // small parts
+  add(rbox(0.22, 0.14, 0.1, 0.01), M.alu, -0.4, 0.23, 0.45, root);
+  add(cyl(0.09, 0.22), M.alu, -0.55, 0.27, -0.55, root);
+  add(cyl(0.09, 0.22), M.alu, -0.33, 0.27, -0.55, root);
+  add(new THREE.BoxGeometry(0.08, 0.04, 0.05), M.ledTeal, 0.9, 0.18, 0.35, root);
+  add(new THREE.BoxGeometry(0.08, 0.04, 0.05), M.amber, 0.9, 0.18, 0.48, root);
+  const btn = add(rbox(0.18, 0.1, 0.18, 0.02), M.alu, -0.45, 0.21, 0.1, root);
+  add(cyl(0.05, 0.05), M.red, -0.45, 0.27, 0.1, root);
+  root.rotation.y = -0.25;
+  return { cam: [2.6, 3.2, 3.6], look: [0, 0.2, 0] };
+}
+
+function actuator(root) {
+  // NEMA-17 style stepper
+  const shape = new THREE.Shape(); const s = 0.62, c = 0.12;
+  shape.moveTo(-s + c, -s); shape.lineTo(s - c, -s); shape.lineTo(s, -s + c); shape.lineTo(s, s - c);
+  shape.lineTo(s - c, s); shape.lineTo(-s + c, s); shape.lineTo(-s, s - c); shape.lineTo(-s, -s + c); shape.closePath();
+  const ext = (d) => new THREE.ExtrudeGeometry(shape, { depth: d, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 });
+  const g = new THREE.Group(); root.add(g);
+  const parts = [[0, 0.18, M.alu], [0.2, 0.7, M.black], [0.92, 0.18, M.alu]];
+  for (const [z, d, m] of parts) { const p = add(ext(d), m, 0, 0, z, g); }
+  // fins
+  for (let i = 0; i < 5; i++) { const f = add(ext(0.012), M.darkSteel, 0, 0, 0.32 + i * 0.12, g); f.scale.set(1.004, 1.004, 1); }
+  const lbl = plane(0.7, 0.14, labelTex('STEPPER  1.8°', 512, 100, '#9fb4c4', 0.55)); lbl.position.set(0, 0, 0.55); lbl.rotation.y = 0; 
+  const boss = add(cyl(0.22, 0.06), M.alu, 0, 0, 1.13, g); boss.rotation.x = Math.PI / 2;
+  const shaft = add(cyl(0.05, 0.5), M.steel, 0, 0, 1.38, g); shaft.rotation.x = Math.PI / 2;
+  for (const [x, y] of [[-0.44, -0.44], [0.44, -0.44], [-0.44, 0.44], [0.44, 0.44]]) {
+    const h = add(cyl(0.05, 0.02), M.black, x, y, 1.111, g); h.rotation.x = Math.PI / 2;
+  }
+  // coupler + teal pulley
+  const pul = add(cyl(0.16, 0.22), M.tealAnod, 0, 0, 1.5, g); pul.rotation.x = Math.PI / 2;
+  // cable
+  const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, -0.62, 0.1), new THREE.Vector3(0, -0.75, -0.2), new THREE.Vector3(0.3, -0.75, -0.8), new THREE.Vector3(1.2, -0.75, -1.2)]);
+  const cols = [0x1a1a1a, 0x2a6fd6, 0x3cc9b3, 0xc8342b];
+  cols.forEach((col, i) => { const tg = new THREE.TubeGeometry(curve, 40, 0.025, 8); const m = add(tg, new THREE.MeshStandardMaterial({ color: col, roughness: 0.4 }), -0.09 + i * 0.06, 0, 0, g); });
+  const conn = add(rbox(0.32, 0.1, 0.12, 0.01), M.black, 0, -0.64, 0.05, g);
+  g.position.set(0.25, 0.76, -0.2); g.rotation.y = 0.42;
+  return { cam: [3.4, 2.3, 4.6], look: [0.3, 0.7, 0] };
+}
+
+function gearShape(teeth, rRoot, rTip, bore) {
+  const sh = new THREE.Shape(); const p = Math.PI * 2 / teeth; let first = true;
+  const prof = [[0, rRoot], [0.10, rRoot], [0.20, (rRoot + rTip) / 2 * 1.0], [0.27, rTip], [0.48, rTip], [0.55, (rRoot + rTip) / 2], [0.65, rRoot]];
+  for (let t = 0; t < teeth; t++) for (const [f, r] of prof) {
+    const a = (t + f) * p; const x = Math.cos(a) * r, y = Math.sin(a) * r;
+    if (first) { sh.moveTo(x, y); first = false; } else sh.lineTo(x, y);
+  }
+  sh.closePath();
+  const hole = new THREE.Path(); hole.absarc(0, 0, bore, 0, Math.PI * 2, true); sh.holes.push(hole);
+  return sh;
+}
+function gear(teeth, module, thick, mat, spokes) {
+  const rp = teeth * module / 2, rTip = rp + module, rRoot = rp - 1.25 * module;
+  const sh = gearShape(teeth, rRoot, rTip, rp * 0.18);
+  if (spokes) for (let i = 0; i < 5; i++) {
+    const a = i / 5 * Math.PI * 2 + 0.3; const p = new THREE.Path();
+    p.absarc(Math.cos(a) * rp * 0.55, Math.sin(a) * rp * 0.55, rp * 0.2, 0, Math.PI * 2, true); sh.holes.push(p);
+  }
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: thick, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.015, bevelSegments: 2, curveSegments: 24 });
+  geo.translate(0, 0, -thick / 2);
+  const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; return { mesh: m, rp };
+}
+function mechanism(root) {
+  const g = new THREE.Group(); root.add(g);
+  const mod = 0.06;
+  const big = gear(36, mod, 0.22, M.steel, true), small = gear(18, mod, 0.3, M.tealAnod, false);
+  g.add(big.mesh); g.add(small.mesh);
+  big.mesh.position.set(-0.45, 0, 0); small.mesh.position.set(-0.45 + big.rp + small.rp + 0.012, 0, 0.0);
+  small.mesh.rotation.z = Math.PI / 18 * 0.62;
+  for (const [x, r] of [[big.mesh.position.x, 0.13], [small.mesh.position.x, 0.1]]) {
+    const s = add(cyl(r * 0.75, 1.1), M.alu, x, 0, -0.2, g); s.rotation.x = Math.PI / 2;
+    const hub = add(cyl(r * 1.4, 0.32), M.darkSteel, x, 0, 0, g); hub.rotation.x = Math.PI / 2;
+  }
+  // base plate
+  add(rbox(3.2, 0.12, 1.2, 0.04), M.body, 0.1, -1.36, -0.25, g);
+  for (const x of [big.mesh.position.x, small.mesh.position.x]) add(rbox(0.24, 1.36, 0.2, 0.03), M.plastic, x, -0.66, -0.55, g);
+  g.position.y = 1.42; g.rotation.y = -0.45;
+  return { cam: [2.6, 2.9, 5.6], look: [0.05, 1.05, 0] };
+}
+
+function chain(root) {
+  // all five modules in a row for a hero/OG composition
+  const items = [power, sensor, controller, actuator, mechanism];
+  const xs = [-5.0, -2.5, 0, 2.2, 4.9];
+  const scales = [0.78, 0.8, 0.72, 0.72, 0.62];
+  items.forEach((fn, i) => { const r = new THREE.Group(); fn(r); r.scale.setScalar(scales[i]); r.position.x = xs[i]; if (fn === actuator) r.position.z = 0.2; root.add(r); });
+  // teal signal line on floor
+  const pts = xs.map(x => new THREE.Vector3(x, 0.01, 1.25));
+  const lineMat = new THREE.MeshStandardMaterial({ color: 0x3cc9b3, emissive: 0x3cc9b3, emissiveIntensity: 0.45 });
+  const line = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 100, 0.018, 8), lineMat); scene.add(line);
+  for (const x of xs) add(new THREE.CylinderGeometry(0.09, 0.09, 0.02, 24), lineMat, x, 0.015, 1.25);
+  Object.assign(key.shadow.camera, { left: -9, right: 9, top: 6, bottom: -6 }); key.shadow.camera.updateProjectionMatrix();
+  key.position.set(5, 9, 7);
+  camera.fov = 27;
+  return { cam: [0.3, 4.4, 16], look: [0.05, 0.55, 0] };
+}
+
+const root = new THREE.Group(); scene.add(root);
+const cfg = ({ power, sensor, controller, actuator, mechanism, chain })[PART](root);
+camera.position.set(...cfg.cam); camera.lookAt(...cfg.look); camera.updateProjectionMatrix();
+renderer.render(scene, camera);
+window.__done = true;
+</script></body></html>

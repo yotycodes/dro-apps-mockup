@@ -59,9 +59,10 @@ img{max-width:100%;display:block}
 .lede{max-width:640px;color:#3d566a;font-size:17px}
 .parts{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:28px}
 .part{background:#fff;border:1px solid #dce5e9;border-radius:12px;overflow:hidden}
-.part img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.part img{aspect-ratio:4/3;object-fit:cover;width:100%;background:#0c2237}
 .part div{padding:12px 14px 14px}.part b{display:block;font-size:11px;letter-spacing:.1em;color:#087c68}
 .part p{margin:2px 0 0;font-size:14px;color:#3d566a;line-height:1.45}
+.concept{margin:28px 0 0}.concept img{width:100%;height:auto;border-radius:14px;border:1px solid #c7d6de;box-shadow:0 24px 60px #0c223733}.concept figcaption{font-size:13px;color:#536b7c;margin-top:10px}.concept b{color:#152b40}
 .preview{margin-top:28px;border:2px dashed #b9cad4;border-radius:14px;padding:26px;display:flex;gap:18px;align-items:center;background:#fafcfd;color:#536b7c;font-size:14px}
 .preview strong{color:#152b40}
 .preview .ph{flex:none;width:120px;aspect-ratio:16/10;border-radius:8px;background:repeating-linear-gradient(45deg,#e4ecf0 0 8px,#eef3f6 8px 16px)}
@@ -72,7 +73,7 @@ img{max-width:100%;display:block}
 .note{font-size:14px;color:#536b7c}
 .about{background:#fff;border-top:1px solid #dce5e9;border-bottom:1px solid #dce5e9}
 .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
-.about-grid img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.about-grid img{border-radius:14px;width:100%;height:auto}
 .figcap{font-size:11.5px;color:#7d909e;margin-top:6px}
 .creds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
 .cred{border:1px solid #dce5e9;border-radius:10px;padding:12px 14px;font-size:13px;color:#536b7c}
@@ -120,7 +121,8 @@ footer{background:#081a2b;color:#aebfcd;font-size:14px;padding:34px 0}
  .navlinks{gap:12px;font-size:13px}
  .fields{grid-template-columns:1fr}
  .form{padding:20px}
- .preview{flex-direction:column;align-items:flex-start}
+ .concept{margin:28px 0 0}.concept img{width:100%;height:auto;border-radius:14px;border:1px solid #c7d6de;box-shadow:0 24px 60px #0c223733}.concept figcaption{font-size:13px;color:#536b7c;margin-top:10px}.concept b{color:#152b40}
+.preview{flex-direction:column;align-items:flex-start}
  .chip.power{width:100%}
 }
 </style>
@@ -150,11 +152,11 @@ footer{background:#081a2b;color:#aebfcd;font-size:14px;padding:34px 0}
   <div class="flowline" aria-hidden="true">↓</div>
   <div class="modules">
    <div class="chip"><img src="img/sensor.jpg" alt="Ultrasonic distance sensor"><span><b>02</b>Sensor</span></div>
-   <div class="chip"><img src="img/controller.jpg" alt="Microcontroller board on a breadboard"><span><b>03</b>Controller</span></div>
-   <div class="chip"><img src="img/actuator.jpg" alt="Stepper motor with driver board"><span><b>04</b>Actuator</span></div>
+   <div class="chip"><img src="img/controller.jpg" alt="Microcontroller board"><span><b>03</b>Controller</span></div>
+   <div class="chip"><img src="img/actuator.jpg" alt="Stepper motor"><span><b>04</b>Actuator</span></div>
    <div class="chip"><img src="img/mechanism.jpg" alt="Meshing spur gears"><span><b>05</b>Mechanism</span></div>
   </div>
-  <p class="small">Real-world parts shown for reference. In the app you assemble their virtual equivalents.</p>
+  <p class="small">Illustrative renders. In the app you assemble virtual versions of each module.</p>
  </div>
 </div></section>
 
@@ -171,12 +173,12 @@ footer{background:#081a2b;color:#aebfcd;font-size:14px;padding:34px 0}
  <p class="lede">Every machine in the app follows the same chain: power feeds a sensor, a controller decides, an actuator moves, and a mechanism turns that motion into useful work.</p>
  <div class="parts">
   <div class="part"><img src="img/power.jpg" alt="Bench DC power supply showing voltage and current" loading="lazy"><div><b>01 POWER</b><p>Sizing voltage and current for the whole system.</p></div></div>
-  <div class="part"><img src="img/sensor.jpg" alt="HC-SR04 ultrasonic sensor module" loading="lazy"><div><b>02 SENSOR</b><p>Measuring distance, position and limits.</p></div></div>
-  <div class="part"><img src="img/controller.jpg" alt="Arduino Uno board beside a breadboard" loading="lazy"><div><b>03 CONTROLLER</b><p>Turning sensor input into decisions.</p></div></div>
-  <div class="part"><img src="img/actuator.jpg" alt="28BYJ-48 stepper motor wired to a ULN2003 driver" loading="lazy"><div><b>04 ACTUATOR</b><p>Producing controlled motion.</p></div></div>
-  <div class="part"><img src="img/mechanism.jpg" alt="Large steel spur gears meshing" loading="lazy"><div><b>05 MECHANISM</b><p>Transmitting force, speed and torque.</p></div></div>
+  <div class="part"><img src="img/sensor.jpg" alt="Ultrasonic sensor module with two transducers" loading="lazy"><div><b>02 SENSOR</b><p>Measuring distance, position and limits.</p></div></div>
+  <div class="part"><img src="img/controller.jpg" alt="Microcontroller board with headers and chip" loading="lazy"><div><b>03 CONTROLLER</b><p>Turning sensor input into decisions.</p></div></div>
+  <div class="part"><img src="img/actuator.jpg" alt="Stepper motor with teal pulley" loading="lazy"><div><b>04 ACTUATOR</b><p>Producing controlled motion.</p></div></div>
+  <div class="part"><img src="img/mechanism.jpg" alt="Steel and teal spur gears meshing on a stand" loading="lazy"><div><b>05 MECHANISM</b><p>Transmitting force, speed and torque.</p></div></div>
  </div>
- <div class="preview"><div class="ph" aria-hidden="true"></div><div><strong>App screenshot goes here.</strong> Replace this box with a real screenshot or a 5-second GIF of the machine builder. It’s the most persuasive thing this page can show.</div></div>
+ <figure class="concept"><img src="img/app-concept.jpg" alt="Concept of the machine builder: module library, wired machine canvas, and a simulation panel with pass/review checks" loading="lazy" width="1600" height="1000"><figcaption><b>Concept, not the final app.</b> Shows the idea: pick modules, wire the machine, run the simulation, check the spec, generate a report.</figcaption></figure>
 </div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
@@ -192,8 +194,8 @@ footer{background:#081a2b;color:#aebfcd;font-size:14px;padding:34px 0}
 
 <section class="section about"><div class="wrap about-grid">
  <figure style="margin:0">
-  <img src="img/lab.jpg" alt="Students listening to an instructor during a mechatronics lab tour">
-  <figcaption class="figcap">Stock photo (UC Davis College of Engineering, CC BY 2.0). Replace with a photo of Dr.O teaching.</figcaption>
+  <img src="img/lineup.jpg" alt="The five module types lined up: power supply, ultrasonic sensor, controller board, stepper motor and gear train" loading="lazy">
+  <figcaption class="figcap">Placeholder render. Replace with a photo of Dr.O teaching.</figcaption>
  </figure>
  <div>
   <div class="eyebrow dark">Who’s behind it</div>
@@ -253,14 +255,7 @@ footer{background:#081a2b;color:#aebfcd;font-size:14px;padding:34px 0}
    <li><a href="mailto:hello@example.com"><span class="todo">[contact email]</span></a></li>
    <li><a href="https://droconsult.com/?page_id=993">Member login</a></li></ul></div>
  </div>
- <div class="credits">Photos via Wikimedia Commons:
-  power supply by Derrick Parker (<a href="https://commons.wikimedia.org/wiki/File:Bench_power_supply.jpg">CC0</a>);
-  HC-SR04 by Suyash Dwivedi (<a href="https://commons.wikimedia.org/wiki/File:HC_SR04_Ultrasonic_Module.jpg">CC BY-SA 4.0</a>);
-  Arduino &amp; breadboard by TreyDanger (<a href="https://commons.wikimedia.org/wiki/File:Arduino_%26_breadboard,_mounted.jpg">CC BY 2.0</a>);
-  stepper motor by Kushagra Keshari (<a href="https://commons.wikimedia.org/wiki/File:28BYJ-48_unipolar_stepper_motor_with_ULN2003_driver.jpg">CC BY-SA 4.0</a>);
-  gears by Bachelot Pierre J-P (<a href="https://commons.wikimedia.org/wiki/File:Engrenages_2.jpg">CC BY-SA 3.0</a>);
-  lab tour by UC Davis College of Engineering (<a href="https://commons.wikimedia.org/wiki/File:E-Week_Mechatronics_Lab_Tour_(12645056553).jpg">CC BY 2.0</a>).
-  Images cropped and resized.</div>
+ <div class="credits">Module renders and app concept: original illustrations made for this mockup. App concept is illustrative, not a screenshot.</div>
 </div></footer>
 
 <script>

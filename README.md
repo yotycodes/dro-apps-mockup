@@ -10,7 +10,7 @@ Live preview: https://yotycodes.github.io/dro-apps-mockup/
 |---|---|---|
 | 1 | Page cached 31 days at Cloudflare (`max-age=2678400`) with the WordPress `dro_nonce` baked into the HTML. Nonces expire in 12–24 h, so the form likely starts failing a day after each cache fill. | Can't fix in a static mockup. See **Server fix** below. |
 | 2 | `noindex,nofollow` | Kept on the mockup (so it doesn't compete with the real site). Remove on live when you want search traffic. |
-| 3 | No product visuals | Real-part photos for all 5 modules (hero panel + "Five modules" strip) + a marked slot for a real app screenshot/GIF. |
+| 3 | No product visuals | Matching 3D renders of all 5 modules (hero panel + "Five modules" strip), a module lineup render, and a labeled **concept** of the machine-builder UI. |
 | 4 | No meta description / Open Graph | Added description, OG + Twitter card, 1200×630 `img/og.jpg`. |
 | 5 | No trust signals | "Who's behind it" section with `[placeholders]` for bio + stats. **Fill with real facts only.** |
 | 6 | Tentative / internal copy ("proposed places", "Phase 0", "WordPress account") | "20 founding spots", "personal login", 4-step "what happens next". |
@@ -48,15 +48,12 @@ fetch('/wp-admin/admin-ajax.php?action=dro_nonce', {cache: 'no-store'})
 
 Make sure `admin-ajax.php` isn't cached. Test: submit a real application today and again 25+ hours later.
 
-## Image credits
+## Images
 
-All from Wikimedia Commons, cropped/resized:
+All images are original, made for this mockup (no third-party licenses):
 
-- `img/power.jpg`: [Bench power supply](https://commons.wikimedia.org/wiki/File:Bench_power_supply.jpg) — Derrick Parker, CC0
-- `img/sensor.jpg`: [HC SR04 Ultrasonic Module](https://commons.wikimedia.org/wiki/File:HC_SR04_Ultrasonic_Module.jpg) — Suyash Dwivedi, CC BY-SA 4.0
-- `img/controller.jpg`: [Arduino & breadboard, mounted](https://commons.wikimedia.org/wiki/File:Arduino_%26_breadboard,_mounted.jpg) — TreyDanger, CC BY 2.0
-- `img/actuator.jpg`: [28BYJ-48 stepper with ULN2003](https://commons.wikimedia.org/wiki/File:28BYJ-48_unipolar_stepper_motor_with_ULN2003_driver.jpg) — Kushagra Keshari, CC BY-SA 4.0
-- `img/mechanism.jpg`: [Engrenages 2](https://commons.wikimedia.org/wiki/File:Engrenages_2.jpg) — Bachelot Pierre J-P, CC BY-SA 3.0
-- `img/lab.jpg`, `img/og.jpg`: [E-Week Mechatronics Lab Tour](https://commons.wikimedia.org/wiki/File:E-Week_Mechatronics_Lab_Tour_(12645056553).jpg) — UC Davis College of Engineering, CC BY 2.0
+- `img/power|sensor|controller|actuator|mechanism.jpg`: procedural Three.js renders (source: `src/parts.html`, render with `?part=<name>`).
+- `img/lineup.jpg`, `img/og.jpg`: all five modules (`?part=chain`).
+- `img/app-concept.jpg`: HTML concept of the machine builder (`src/app.html`). **Illustrative, not a screenshot.** Numbers in it are made-up examples.
 
-CC BY / BY-SA require the attribution to stay on the page (it's in the footer). The lab photo shows identifiable students; swap it for your own photo before production use.
+Re-render: serve `src/` over HTTP, open `parts.html?part=power` etc. at 1200×900 (chain: 2400×1260) and screenshot.
